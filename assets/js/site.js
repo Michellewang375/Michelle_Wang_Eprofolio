@@ -1,0 +1,157 @@
+// Renders the homepage and project pages from data/site.js and data/projects.js.
+// You shouldn't need to edit this file to add projects.
+
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const boldMe = (authors) => esc(authors).replace(/M\. Wang/g, "<strong>M. Wang</strong>");
+
+const ext = (url) => /^https?:|^mailto:/.test(url);
+const linkAttrs = (url) => (ext(url) || /\.pdf$/i.test(url) ? ' target="_blank" rel="noopener"' : "");
+
+// Cover image with a tidy fallback when the file isn't there yet.
+function cover(p, cls) {
+  const initials = esc(p.title.split(/[\s-]+/).filter((w) => /^[A-Z0-9]/.test(w)).slice(0, 2).map((w) => w[0]).join(""));
+  return `<div class="${cls}" data-initials="${initials}">
+    ${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+  </div>`;
+}
+
+function common() {
+  document.getElementById("brand").textContent = SITE.name;
+  const f = document.getElementById("footer");
+  f.innerHTML = `<span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>
+    <span class="footer-links">${SITE.links
+      .map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)}</a>`)
+      .join("")}</span>`;
+}
+
+function renderHome() {
+  common();
+  document.getElementById("hero").innerHTML = `
+    ${SITE.photo ? `<img class="headshot" src="${esc(SITE.photo)}" alt="${esc(SITE.name)}" onerror="this.remove()">` : ""}
+    <div>
+      <h1>${esc(SITE.name)}</h1>
+      <p class="tagline">${esc(SITE.tagline)}</p>
+      <p class="intro">${esc(SITE.intro)}</p>
+      <div class="chips">${SITE.interests.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+      <div class="buttons">${SITE.links
+        .map((l) => `<a class="btn" href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)}</a>`)
+        .join("")}</div>
+    </div>`;
+
+  const GROUPS = [
+    { key: "research", id: "research", title: "Research" },
+    { key: "internship", id: "internships", title: "Internships" },
+    { key: "project", id: "projects", title: "Projects" },
+  ];
+  document.getElementById("groups").innerHTML = GROUPS.map((g) => {
+    const items = PROJECTS.filter((p) => (p.category || "project") === g.key);
+    if (!items.length) return "";
+    return `<section id="${g.id}"><h2 class="section-title">${g.title}</h2><div class="grid">${items
+      .map(
+        (p) => `
+      <a class="card" href="project.html?id=${encodeURIComponent(p.id)}">
+        ${cover(p, "card-cover")}
+        <div class="card-body">
+          <div class="meta">${[p.org, p.dates].filter(Boolean).map(esc).join(" · ")}</div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.summary)}</p>
+          <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        </div>
+      </a>`
+      )
+      .join("")}</div></section>`;
+  }).join("");
+
+  document.getElementById("pub-list").innerHTML = SITE.publications
+    .map(
+      (x) => `
+    <li>
+      <div class="pub-title">${esc(x.title)}</div>
+      <div class="pub-authors">${boldMe(x.authors)}</div>
+      <div class="pub-venue">${esc(x.venue)}</div>
+      ${
+        x.pdf || x.link
+          ? `<div class="pub-links">${x.pdf ? `<a href="${esc(x.pdf)}" target="_blank" rel="noopener">PDF</a>` : ""}${
+              x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">Link</a>` : ""
+            }</div>`
+          : ""
+      }
+    </li>`
+    )
+    .join("");
+}
+
+function mediaBlock(m) {
+  const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
+  switch (m.type) {
+    case "image":
+      return `<figure class="media"><a href="${esc(m.src)}" target="_blank" rel="noopener"><img src="${esc(
+        m.src
+      )}" alt="${esc(m.caption)}" loading="lazy"></a>${cap}</figure>`;
+    case "video":
+      return `<figure class="media"><video src="${esc(m.src)}" controls playsinline preload="metadata"${
+        m.loop ? " autoplay muted loop" : ""
+      }></video>${cap}</figure>`;
+    case "youtube":
+      return `<figure class="media"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(
+        m.id
+      )}" title="${esc(m.caption || "Video")}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe></div>${cap}</figure>`;
+    case "drive":
+      return `<figure class="media"><div class="embed"><iframe src="https://drive.google.com/file/d/${esc(
+        m.id
+      )}/preview" title="${esc(m.caption || "Video")}" allow="autoplay; fullscreen" loading="lazy"></iframe></div>${cap}</figure>`;
+    case "pdf":
+      return `<figure class="media pdf"><object data="${esc(m.src)}" type="application/pdf"><p>
+        <a href="${esc(m.src)}" target="_blank" rel="noopener">Open the PDF</a></p></object>
+        <figcaption>${esc(m.caption || "")} <a href="${esc(m.src)}" target="_blank" rel="noopener">Open full screen ↗</a></figcaption></figure>`;
+    default:
+      return "";
+  }
+}
+
+function renderProject() {
+  common();
+  const id = new URLSearchParams(location.search).get("id");
+  const p = PROJECTS.find((x) => x.id === id);
+  const el = document.getElementById("project");
+  if (!p) {
+    el.innerHTML = `<p class="back"><a href="index.html">← All projects</a></p><h1>Project not found</h1>`;
+    return;
+  }
+  document.title = `${p.title} — ${SITE.name}`;
+  const links = (p.media || []).filter((m) => m.type === "link");
+  const media = (p.media || []).filter((m) => m.type !== "link");
+  el.innerHTML = `
+    <p class="back"><a href="index.html#projects">← All projects</a></p>
+    <div class="meta">${[p.role, p.org, p.location, p.dates].filter(Boolean).map(esc).join(" · ")}</div>
+    <h1>${esc(p.title)}</h1>
+    <p class="lede">${esc(p.summary)}</p>
+    <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+    ${
+      links.length
+        ? `<div class="buttons">${links
+            .map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+            .join("")}</div>`
+        : ""
+    }
+    ${cover(p, "project-cover")}
+    ${
+      p.highlights?.length
+        ? `<h2 class="section-title">What I did</h2><ul class="highlights">${p.highlights
+            .map((h) => `<li>${esc(h)}</li>`)
+            .join("")}</ul>`
+        : ""
+    }
+    ${(p.sections || [])
+      .map(
+        (sec) =>
+          `<h2 class="section-title">${esc(sec.heading)}</h2><ul class="highlights">${sec.bullets
+            .map((h) => `<li>${esc(h)}</li>`)
+            .join("")}</ul>`
+      )
+      .join("")}
+    ${media.length ? `<h2 class="section-title">Media</h2><div class="gallery">${media.map(mediaBlock).join("")}</div>` : ""}
+  `;
+}
