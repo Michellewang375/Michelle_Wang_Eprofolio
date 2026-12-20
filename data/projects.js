@@ -14,7 +14,7 @@
 //
 //  Media types you can use in "media":
 //    { type: "image",   src: "projects/x/photo.jpg", caption: "..." }
-//    { type: "video",   src: "projects/x/clip.mp4",  caption: "..." }      // short clips only (< ~50 MB)
+//    { type: "video",   src: "projects/x/clip.mp4",  caption: "..." }      // short clips only (< ~50 MB); add loop: true to autoplay on repeat, poster: "x.jpg" for a still
 //    { type: "youtube", id:  "dQw4w9WgXcQ",          caption: "..." }      // the part after watch?v=
 //    { type: "drive",   id:  "1AbC...xyz",            caption: "..." }      // Google Drive file ID ("Anyone with the link")
 //    { type: "pdf",     src: "projects/x/poster.pdf", caption: "..." }     // shown inline + open link
@@ -143,39 +143,59 @@ window.PROJECTS = [
     id: "football-tracking",
     category: "project",
     title: "Tracking Football Players in Field Coordinates",
-    org: "EN.601.461 Computer Vision",
-    role: "Course project (team of 2)",
-    location: "JHU",
+    org: "",
+    role: "Team of 2",
+    location: "Johns Hopkins University",
     dates: "Fall 2026",
-    tags: ["Computer Vision", "YOLO", "BoT-SORT", "Homography"],
+    tags: ["Computer Vision", "Multi-Object Tracking", "Object Detection", "Homography", "PyTorch", "OpenCV"],
     cover: "projects/football-tracking/cover.jpg",
     summary:
-      "Recovers every player's position on the field, in yards, from ordinary game video, the kind of tracking data only the NFL and big programs usually have.",
-    highlights: [
-      "Fit a per-frame homography from yard lines and hash marks, solving only for pan, tilt, roll and zoom for a stable fit.",
-      "Detected players with YOLO and tracked them with BoT-SORT, then rejoined broken tracks and removed referees with SigLIP.",
-      "0.62 yd median player-position error against the NFL's own sensors, from video alone (15 clips).",
-      "0.15 yd typical field-mapping error; 71.3% IDF1, up from 59.2% in the first version.",
+      "Developed a pipeline that recovers American football players' field positions in yards from broadcast video, combining per-frame field homography with player detection and tracking, validated against NFL Next Gen Stats sensor data.",
+    sections: [
+      {
+        heading: "Contributions",
+        bullets: [
+          "Led the player detection and tracking stage: YOLO26x detection with non-maximum suppression and on-field filtering, linked across frames with BoT-SORT using camera motion from the field homography.",
+          "Tuned tracker thresholds with a grid search over 10 clips and built post-tracking cleanup in field coordinates: track stitching, short-track removal, gap interpolation, and zero-shot referee filtering with SigLIP.",
+          "Ran an ablation study that raised IDF1 from 59.2% to 73.5%, with most gains from better handling of pile-ups.",
+        ],
+      },
+      {
+        heading: "Results (15 clips, NFL Helmet Assignment dataset)",
+        bullets: [
+          "0.62 yd median player-position error against the NFL's sensor positions, from video alone.",
+          "71.3% IDF1 and 82.4% recall across all 15 clips.",
+          "0.15 yd typical field-mapping error, with 90% of in-play frames passing the fit check.",
+          "0.69 yd agreement between sideline and end zone cameras on the same play, a label-free quality check.",
+        ],
+      },
     ],
     media: [
       { type: "link", url: "https://github.com/szheng0312/CV-Final-Project", label: "Code" },
-      { type: "link", url: "https://jhu.digication.com/michelle-wang-3/en-601-461-computer-vision", label: "Report & videos" },
+      { type: "link", url: "projects/football-tracking/report.pdf", label: "Report (PDF)" },
+      { type: "link", url: "projects/football-tracking/slides.pdf", label: "Slides (PDF)" },
+      { type: "video", src: "projects/football-tracking/play1.mp4", loop: true, caption: "Play 1. Top left: field homography (yard lines in green, hash marks in pink). Top right: tracked players with ids. Bottom: the same players on a top-down field in yards." },
+      { type: "video", src: "projects/football-tracking/play2.mp4", loop: true, caption: "Play 2, same layout." },
+      { type: "video", src: "projects/football-tracking/play3.mp4", loop: true, caption: "Play 3, same layout." },
+      { type: "video", src: "projects/football-tracking/presentation.mp4", poster: "projects/football-tracking/presentation-poster.jpg", caption: "Final presentation recording" },
     ],
   },
   {
     id: "led-music-sync",
     category: "project",
     title: "LED Music Sync",
-    org: "Mastering Electronics",
+    org: "",
     role: "Circuit design project",
-    location: "JHU",
+    location: "Johns Hopkins University",
     dates: "Fall 2026",
-    tags: ["Analog Circuits", "Op-Amps", "Breadboarding"],
+    tags: ["LTspice", "Analog Circuit Design", "Op-Amp Filters", "Breadboarding", "Oscilloscope"],
     cover: "projects/led-music-sync/cover.jpg",
-    summary: "An analog circuit that makes LEDs react to music picked up by a microphone, designed, simulated and built on a breadboard.",
+    summary:
+      "Designed, simulated, and built an audio-reactive LED circuit that converts a microphone signal into LED output through op-amp amplification and filtering stages.",
     highlights: [
-      "Designed and simulated the circuit, then built it on a breadboard with a microphone input and op-amp stages (LM348).",
-      "Tested the build with a function generator and oscilloscope, and documented where the built circuit differed from simulation.",
+      "Designed the circuit and verified its response in LTspice simulation before building.",
+      "Built the circuit on a breadboard with an LM348 op-amp and microphone input, adapting component choices to available parts and documenting deviations from simulation.",
+      "Tested and debugged the build with a function generator and oscilloscope, and demonstrated the working device.",
     ],
     media: [],
   },
@@ -183,16 +203,17 @@ window.PROJECTS = [
     id: "dots-and-boxes",
     category: "project",
     title: "Dots and Boxes Finite State Machine",
-    org: "EN.520.142 Digital Systems Fundamentals",
-    role: "Course project (team of 4)",
-    location: "JHU",
+    org: "",
+    role: "Team of 4",
+    location: "Johns Hopkins University",
     dates: "",
-    tags: ["Digital Logic", "FSM", "Hardware"],
+    tags: ["Digital Logic Design", "Finite State Machines", "Circuit Simulation", "Sequential Logic", "Hardware Prototyping"],
     cover: "projects/dots-and-boxes/cover.jpg",
     summary:
-      "A hardware finite state machine that plays a 3×4 game of Dots and Boxes, with a switch system for moves and a scoring system built from adders and flip-flops.",
+      "Designed, simulated, and built a hardware finite state machine that plays a 3×4 game of Dots and Boxes, with a switch-based input system and a binary scoring system.",
     highlights: [
-      "Built the switch display and connector board for drawing edges, with the extra-turn rule when a square is completed.",
+      "Designed and simulated the game's state machine logic, including the extra-turn rule when a player completes a square.",
+      "Implemented the switch system, display, and connector board for selecting and lighting edges.",
       "Built the scoring system from adders and flip-flops driving a score display.",
     ],
     media: [
@@ -204,16 +225,16 @@ window.PROJECTS = [
     id: "anthrodesign",
     category: "project",
     title: "Food and Recovery in the Hospital",
-    org: "EN.501.121 AnthroDesign for Health Care",
-    role: "Design research (team of 4)",
-    location: "JHU",
+    org: "",
+    role: "Team of 4",
+    location: "Johns Hopkins University",
     dates: "Fall 2025",
-    tags: ["Human-Centered Design", "Ethnography", "Healthcare"],
+    tags: ["Human-Centered Design", "Qualitative Research", "Interviewing", "Data Analysis"],
     cover: "projects/anthrodesign/cover.jpg",
     summary:
-      "Ethnographic design research at Johns Hopkins Hospital on what patients eat after surgery and treatment, with a focus on patients with ME/CFS.",
+      "Conducted ethnographic design research at Johns Hopkins Hospital on post-surgical patient nutrition, focusing on patients with ME/CFS, to inform more equitable hospital meal distribution.",
     highlights: [
-      "Collected field notes, interviews, and photos with informed consent, and analyzed them as a team.",
+      "Collected and analyzed field notes, interviews, and photographs under informed consent.",
       "Produced an ethnographic video presentation on the role of food in patient recovery.",
     ],
     media: [{ type: "link", url: "https://jhu.digication.com/anthrodesign-1/about-me", label: "Team portfolio" }],

@@ -91,7 +91,7 @@ function mediaBlock(m) {
         m.src
       )}" alt="${esc(m.caption)}" loading="lazy"></a>${cap}</figure>`;
     case "video":
-      return `<figure class="media"><video src="${esc(m.src)}" controls playsinline preload="metadata"${
+      return `<figure class="media"><video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} controls playsinline preload="metadata"${
         m.loop ? " autoplay muted loop" : ""
       }></video>${cap}</figure>`;
     case "youtube":
@@ -139,7 +139,7 @@ function renderProject() {
     ${cover(p, "project-cover")}
     ${
       p.highlights?.length
-        ? `<h2 class="section-title">What I did</h2><ul class="highlights">${p.highlights
+        ? `<h2 class="section-title">Contributions</h2><ul class="highlights">${p.highlights
             .map((h) => `<li>${esc(h)}</li>`)
             .join("")}</ul>`
         : ""
