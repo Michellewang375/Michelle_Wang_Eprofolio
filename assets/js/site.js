@@ -111,6 +111,24 @@ function mediaBlock(m) {
   }
 }
 
+// Groups runs of photos into a grid; "heading" items start a new section.
+function renderMedia(items) {
+  let html = "", photos = [];
+  const flush = () => {
+    if (photos.length) html += `<div class="photos">${photos.map(mediaBlock).join("")}</div>`;
+    photos = [];
+  };
+  for (const m of items) {
+    if (m.type === "image") { photos.push(m); continue; }
+    flush();
+    if (m.type === "heading")
+      html += `<div class="media-heading"><h2 class="section-title">${esc(m.text)}</h2>${m.note ? `<p class="media-note">${esc(m.note)}</p>` : ""}</div>`;
+    else html += mediaBlock(m);
+  }
+  flush();
+  return html;
+}
+
 function renderProject() {
   common();
   const id = new URLSearchParams(location.search).get("id");
@@ -152,6 +170,6 @@ function renderProject() {
             .join("")}</ul>`
       )
       .join("")}
-    ${media.length ? `<h2 class="section-title">Media</h2><div class="gallery">${media.map(mediaBlock).join("")}</div>` : ""}
+    ${media.length ? (media[0].type === "heading" ? "" : `<h2 class="section-title">Media</h2>`) + `<div class="gallery">${renderMedia(media)}</div>` : ""}
   `;
 }

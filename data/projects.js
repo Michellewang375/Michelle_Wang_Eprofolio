@@ -19,6 +19,7 @@
 //    { type: "drive",   id:  "1AbC...xyz",            caption: "..." }      // Google Drive file ID ("Anyone with the link")
 //    { type: "pdf",     src: "projects/x/poster.pdf", caption: "..." }     // shown inline + open link
 //    { type: "link",    url: "https://github.com/...", label: "Code" }      // shows as a button
+//    { type: "heading", text: "Section name", note: "optional caption" }  // starts a new photo section
 // ─────────────────────────────────────────────────────────────
 window.PROJECTS = [
   // ───────────── RESEARCH ─────────────
@@ -217,8 +218,23 @@ window.PROJECTS = [
       "Built the scoring system from adders and flip-flops driving a score display.",
     ],
     media: [
-      { type: "link", url: "https://jhu.digication.com/michelle-wang-3/en-520-142-digital-systems-fundamentals", label: "Demo & photos" },
       { type: "link", url: "https://docs.google.com/document/d/1i348saFQQ5INuswKqrMLgmQ5f5YGbmalBzjocNV37kE/edit?usp=sharing", label: "Final report" },
+      { type: "heading", text: "Switch Display", note: "Switch input system and connector board." },
+      { type: "image", src: "projects/dots-and-boxes/switch-1.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-2.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-3.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-4.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-5.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-6.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-7.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/switch-8.jpg" },
+      { type: "heading", text: "Scoring System", note: "Adders (lower left), flip-flops (lower right), and the score display (top)." },
+      { type: "image", src: "projects/dots-and-boxes/scoring-1.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/scoring-2.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/scoring-3.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/scoring-4.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/scoring-5.jpg" },
+      { type: "image", src: "projects/dots-and-boxes/scoring-6.jpg" },
     ],
   },
   {
