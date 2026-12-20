@@ -145,6 +145,7 @@ function renderProject() {
     <p class="back"><a href="index.html#projects">← All projects</a></p>
     <div class="meta">${[p.role, p.org, p.location, p.dates].filter(Boolean).map(esc).join(" · ")}</div>
     <h1>${esc(p.title)}</h1>
+    ${p.portfolio ? `<p class="portfolio-link"><a href="${esc(p.portfolio.url)}" target="_blank" rel="noopener">${esc(p.portfolio.label || "View portfolio")} ↗</a></p>` : ""}
     <p class="lede">${esc(p.summary)}</p>
     <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
     ${
