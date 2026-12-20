@@ -20,6 +20,9 @@
 //    { type: "pdf",     src: "projects/x/poster.pdf", caption: "..." }     // shown inline + open link
 //    { type: "link",    url: "https://github.com/...", label: "Code" }      // shows as a button
 //    { type: "heading", text: "Section name", note: "optional caption" }  // starts a new photo section
+//
+//  "toolkit" lists tools, equipment and skills at the bottom of the page, e.g.
+//    toolkit: { "Software": ["Python", "Git"], "Equipment": ["Oscilloscope"] },
 // ─────────────────────────────────────────────────────────────
 window.PROJECTS = [
   // ───────────── RESEARCH ─────────────
@@ -53,6 +56,7 @@ window.PROJECTS = [
         ],
       },
     ],
+    toolkit: {"Software": ["Python", "PyTorch", "OpenCV", "NumPy", "SQL"], "Methods": ["AllTracker", "ORB keypoints", "Feature matching", "EEG band-power features", "Common spatial patterns (CSP)", "Permutation testing"], "Hardware": ["OpenBCI 16-channel dry-electrode headset", "da Vinci surgical robot"]},
     media: [],
   },
   {
@@ -71,6 +75,7 @@ window.PROJECTS = [
       "Built and trained facial-analysis models (SVM, YOLOv7, InceptionV3, grayscale preprocessing) on 65,000+ images, reaching 70% accuracy.",
       "Published at the 3rd Int. Signal Processing, Communications and Engineering Management Conference (2023).",
     ],
+    toolkit: {"Software": ["Python", "YOLOv7", "InceptionV3", "SVM"], "Methods": ["Convolutional neural networks", "Image preprocessing", "Model training and evaluation"]},
     media: [],
   },
   {
@@ -89,6 +94,7 @@ window.PROJECTS = [
       "Simulated a one-dimensional quantum harmonic oscillator in Qiskit under three noise models: readout error, bit-flip noise with tensor product, and amplitude damping.",
       "Published in the Journal of Biomedical Data Science, vol. 4, no. 2 (2024).",
     ],
+    toolkit: {"Software": ["Python", "Qiskit", "Jupyter Notebook"], "Methods": ["Monte Carlo tree search", "Quantum noise modeling (readout, bit-flip, amplitude damping)", "Quantum simulation"]},
     media: [],
   },
 
@@ -112,6 +118,7 @@ window.PROJECTS = [
       "Collected Meta Quest VR teleop demos and benchmarked 6 manipulation tasks at 50–85% success (72% mean).",
       "Prototyped a world-model feedback loop using FoundationStereo (TensorRT) depth and NVIDIA PointWorld.",
     ],
+    toolkit: {"Software": ["ROS 2", "Python", "Fast DDS", "Docker", "TensorRT", "PyTorch", "Git", "Linux"], "Models": ["Galaxea G0.5 VLA", "FoundationStereo", "NVIDIA PointWorld"], "Hardware": ["Galaxea R1 Pro dual-arm robot", "Meta Quest VR (teleoperation)", "NVIDIA GPU workstation"]},
     media: [
       { type: "link", url: "https://github.com/Michellewang375/Galaxea_robot", label: "Robot code" },
       { type: "link", url: "https://github.com/Michellewang375/Galaxea-client", label: "Client code" },
@@ -136,6 +143,7 @@ window.PROJECTS = [
       "Expanded video size from 512×512 to 512×1028 through outpainting while keeping quality with LoRA.",
       "Presented to 100+ researchers in the main program at ICNC 2025 in Hawaii.",
     ],
+    toolkit: {"Methods": ["Text-to-video diffusion", "LoRA fine-tuning", "Frame interpolation", "Video outpainting"]},
     media: [],
   },
 
@@ -171,6 +179,7 @@ window.PROJECTS = [
         ],
       },
     ],
+    toolkit: {"Software": ["Python", "PyTorch", "OpenCV", "NumPy", "SciPy", "Matplotlib", "Ultralytics YOLO26x", "BoT-SORT", "EasyOCR", "SigLIP (Hugging Face)", "Git"], "Methods": ["Homography estimation", "Object detection", "Multi-object tracking", "Grid search", "Ablation study"], "Data": ["NFL Helmet Assignment dataset (Kaggle)", "NFL Next Gen Stats"]},
     media: [
       { type: "link", url: "https://github.com/szheng0312/CV-Final-Project", label: "Code" },
       { type: "link", url: "projects/football-tracking/report.pdf", label: "Report (PDF)" },
@@ -186,19 +195,47 @@ window.PROJECTS = [
     category: "project",
     title: "LED Music Sync",
     org: "",
-    role: "Circuit design project",
+    role: "Individual project",
     location: "Johns Hopkins University",
     dates: "Fall 2026",
-    tags: ["LTspice", "Analog Circuit Design", "Op-Amp Filters", "Breadboarding", "Oscilloscope"],
+    tags: ["Analog Circuit Design", "Active & Passive Filters", "LTspice", "Breadboarding", "Oscilloscope"],
     cover: "projects/led-music-sync/cover.jpg",
     summary:
-      "Designed, simulated, and built an audio-reactive LED circuit that converts a microphone signal into LED output through op-amp amplification and filtering stages.",
-    highlights: [
-      "Designed the circuit and verified its response in LTspice simulation before building.",
-      "Built the circuit on a breadboard with an LM348 op-amp and microphone input, adapting component choices to available parts and documenting deviations from simulation.",
-      "Tested and debugged the build with a function generator and oscilloscope, and demonstrated the working device.",
+      "Designed, simulated, and built an analog circuit that splits music from a microphone into bass, midrange, and treble bands and flashes a separate group of LEDs for each band.",
+    sections: [
+      {
+        heading: "Contributions",
+        bullets: [
+          "Designed a five-stage circuit: electret microphone bias, a 15.6 Hz AC-coupling filter, three non-inverting op-amp amplifiers (gain 221, 46.9 dB), RC filters for bass (below 234 Hz), midrange (192 Hz to 2.67 kHz), and treble (above 2.26 kHz), and 2N3904 transistor LED drivers.",
+          "Derived every component value from datasheets and first principles, then verified each stage and the full circuit in LTspice, with corner frequencies within 0.4% of calculated values.",
+          "Built and tested the circuit stage by stage, measuring Bode plots with a function generator and oscilloscope and LED currents with a multimeter.",
+          "Re-simulated part substitutions (OP484 to NE5532, parallel capacitors) before building, and debugged bench issues including split breadboard rails, supply current limiting, and probe attenuation.",
+        ],
+      },
+      {
+        heading: "Results",
+        bullets: [
+          "Measured frequency response matched the as-built simulation within about 1 dB in every passband.",
+          "LED driver currents matched simulation within 1% (10.4 mA bass, 14.0 mA treble).",
+          "Each LED group flashed with its own band of the music in a live test.",
+        ],
+      },
     ],
-    media: [],
+    toolkit: {"Equipment": ["Tektronix AFG3022B function generator", "Tektronix TDS2024 oscilloscope", "Agilent E3630A power supply", "Digital multimeter", "Breadboard"], "Components": ["Electret microphone", "NE5532 op-amps", "2N3904 BJTs", "RC filters", "LEDs"], "Software": ["LTspice", "Excel"], "Skills": ["Filter design", "Bode plot measurement", "Datasheet-driven part selection", "Circuit debugging"]},
+    media: [
+      { type: "link", url: "projects/led-music-sync/report.pdf", label: "Report (PDF)" },
+      { type: "heading", text: "Final Build" },
+      { type: "image", src: "projects/led-music-sync/full-board.jpg", caption: "Microphone and coupling, amplifiers, filters, and LED drivers (left to right)" },
+      { type: "image", src: "projects/led-music-sync/testing.jpg", caption: "Measuring a stage with oscilloscope probes" },
+      { type: "heading", text: "Demo" },
+      { type: "video", src: "projects/led-music-sync/final-demo.mp4", poster: "projects/led-music-sync/final-demo-poster.jpg", caption: "Final demo with music near the microphone" },
+      { type: "video", src: "projects/led-music-sync/snap-test.mp4", poster: "projects/led-music-sync/snap-test-poster.jpg", caption: "Snap test: broadband sounds light more than one group" },
+      { type: "heading", text: "Design and Verification" },
+      { type: "image", src: "projects/led-music-sync/block-diagram.png", caption: "Block diagram" },
+      { type: "image", src: "projects/led-music-sync/schematic.png", caption: "Complete circuit" },
+      { type: "image", src: "projects/led-music-sync/sim-bode.png", caption: "LTspice Bode plot for each band" },
+      { type: "image", src: "projects/led-music-sync/measured-bode.png", caption: "Measured versus expected gain for each band" },
+    ],
   },
   {
     id: "dots-and-boxes",
@@ -217,6 +254,7 @@ window.PROJECTS = [
       "Connected the switch system to the D flip-flop score storage, using each square's AND output as a one-time clock edge to record which player claimed it.",
       "Organized the board layout and reduced wiring clutter across the multi-breadboard build.",
     ],
+    toolkit: {"Components": ["SN74HC21 4-input AND gates", "D flip-flops (74LS175)", "4-bit adders", "2:1 multiplexers", "7-segment displays and drivers", "Slide switches", "LEDs and resistors"], "Tools": ["Logic simulator", "CAD and 3D printing", "Breadboarding", "Digital multimeter"], "Concepts": ["Mealy state machines", "Sequential logic", "Binary to BCD conversion"]},
     media: [
       { type: "link", url: "projects/dots-and-boxes/report.pdf", label: "Final report (PDF)" },
       { type: "heading", text: "Our Machine" },
@@ -230,8 +268,8 @@ window.PROJECTS = [
       { type: "image", src: "projects/dots-and-boxes/sim-4.jpg", caption: "Binary to BCD conversion" },
       { type: "image", src: "projects/dots-and-boxes/sim-5.jpg", caption: "LED display logic" },
       { type: "heading", text: "Video Demo", note: "The machine working." },
-      { type: "video", src: "projects/dots-and-boxes/machine_working_vid.mp4", caption: "Playing the game on the switch display" },
-      { type: "video", src: "projects/dots-and-boxes/score_display.mp4", caption: "Score display updating as squares are claimed" },
+      { type: "video", src: "projects/dots-and-boxes/machine_working_vid.mp4", poster: "projects/dots-and-boxes/machine_working_vid-poster.jpg", caption: "Playing the game on the switch display" },
+      { type: "video", src: "projects/dots-and-boxes/score_display.mp4", poster: "projects/dots-and-boxes/score_display-poster.jpg", caption: "Score display updating as squares are claimed" },
       { type: "heading", text: "Switch Display", note: "Switch input system and connector board." },
       { type: "image", src: "projects/dots-and-boxes/switch-1.jpg" },
       { type: "image", src: "projects/dots-and-boxes/switch-2.jpg" },
@@ -267,6 +305,7 @@ window.PROJECTS = [
       "Collected and analyzed field notes, interviews, and photographs under informed consent.",
       "Produced an ethnographic video presentation on the role of food in patient recovery.",
     ],
+    toolkit: {"Methods": ["Ethnographic fieldwork", "Interviews", "Field notes", "Photo documentation", "Informed consent"], "Tools": ["OneDrive", "Video production"]},
     media: [
       { type: "heading", text: "Presentation" },
       { type: "youtube", id: "8UrYrrcYUHM", caption: "Ethnographic video presentation" },
@@ -280,11 +319,19 @@ window.PROJECTS = [
     role: "Front-end Developer",
     location: "Baltimore, MD",
     dates: "Sep 2025 – Present",
-    tags: ["Next.js", "Tailwind CSS"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     cover: "projects/acm-olympics/cover.jpg",
-    summary: "Website for the annual CS OlympICS competition, built with a team of seven.",
-    highlights: ["Built the homepage interface and the past-winners page in Next.js and Tailwind CSS."],
-    media: [],
+    summary: "Website for JHU OlympiCS, the CS department's annual field day, with registration, a live scoreboard, rules, and event history. Built with a team of seven.",
+    highlights: [
+      "Built the homepage, with its content stored in JSON so organizers can update it without changing code.",
+      "Built the History page of past winners with a photo gallery component, plus an admin page and API route that let organizers edit the history.",
+      "Collaborated through GitHub pull requests and code review.",
+    ],
+    toolkit: {"Software": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL (Neon)", "NextAuth", "Vercel", "Git and GitHub"]},
+    media: [
+      { type: "link", url: "https://olympics.jhuacm.com/", label: "Live site" },
+      { type: "link", url: "https://github.com/acmjhu/OlympiCS-Website", label: "Code" },
+    ],
   },
 
   /* ───────── TEMPLATE — copy everything between the braces ─────────
@@ -299,6 +346,7 @@ window.PROJECTS = [
     tags: ["Tag", "Tag"],
     cover: "projects/my-new-project/cover.jpg",
     summary: "One or two sentences shown on the homepage card.",
+    toolkit: { "Software": ["..."], "Hardware": ["..."] },
     highlights: [
       "What you did, with a number if you have one.",
     ],

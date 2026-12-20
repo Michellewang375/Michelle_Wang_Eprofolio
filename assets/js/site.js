@@ -172,5 +172,12 @@ function renderProject() {
       )
       .join("")}
     ${media.length ? (media[0].type === "heading" ? "" : `<h2 class="section-title">Media</h2>`) + `<div class="gallery">${renderMedia(media)}</div>` : ""}
+    ${
+      p.toolkit
+        ? `<h2 class="section-title">Tools &amp; Skills</h2><dl class="toolkit">${Object.entries(p.toolkit)
+            .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v.map((t) => `<span>${esc(t)}</span>`).join("")}</dd>`)
+            .join("")}</dl>`
+        : ""
+    }
   `;
 }
