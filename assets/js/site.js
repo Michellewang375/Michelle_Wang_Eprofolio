@@ -11,9 +11,10 @@ const linkAttrs = (url) => (ext(url) || /\.pdf$/i.test(url) ? ' target="_blank" 
 
 // Cover image with a tidy fallback when the file isn't there yet.
 function cover(p, cls) {
+  const src = cls === "card-cover" && p.cardCover ? p.cardCover : p.cover;
   const initials = esc(p.title.split(/[\s-]+/).filter((w) => /^[A-Z0-9]/.test(w)).slice(0, 2).map((w) => w[0]).join(""));
   return `<div class="${cls}" data-initials="${initials}">
-    ${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+    ${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
   </div>`;
 }
 
@@ -111,23 +112,77 @@ function mediaBlock(m) {
   }
 }
 
-// Groups runs of photos into a grid; "heading" items start a new section.
+// Groups runs of photos into a grid (or a slideshow when the section's heading has
+// layout: "carousel"); "heading" items start a new section.
+function carousel(items) {
+  const slides = items
+    .map(
+      (m, i) => `<figure class="slide${i ? "" : " active"}">
+        <a href="${esc(m.src)}" target="_blank" rel="noopener"><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy"></a>
+        <figcaption>${esc(m.caption || "")}</figcaption></figure>`
+    )
+    .join("");
+  const dots = items.map((_, i) => `<button class="dot${i ? "" : " active"}" aria-label="Photo ${i + 1}" data-go="${i}"></button>`).join("");
+  return `<div class="carousel">
+    <div class="slides">${slides}
+      <button class="nav prev" aria-label="Previous photo">&#8249;</button>
+      <button class="nav next" aria-label="Next photo">&#8250;</button>
+      <span class="count">1 / ${items.length}</span>
+    </div>
+    <div class="dots">${dots}</div>
+  </div>`;
+}
+
 function renderMedia(items) {
-  let html = "", photos = [];
+  let html = "", photos = [], mode = "grid";
   const flush = () => {
-    if (photos.length) html += `<div class="photos">${photos.map(mediaBlock).join("")}</div>`;
+    if (photos.length)
+      html += mode === "carousel" ? carousel(photos) : `<div class="photos">${photos.map(mediaBlock).join("")}</div>`;
     photos = [];
   };
   for (const m of items) {
     if (m.type === "image") { photos.push(m); continue; }
     flush();
-    if (m.type === "heading")
+    if (m.type === "heading") {
+      mode = m.layout === "carousel" ? "carousel" : "grid";
       html += `<div class="media-heading"><h2 class="section-title">${esc(m.text)}</h2>${m.note ? `<p class="media-note">${esc(m.note)}</p>` : ""}</div>`;
-    else html += mediaBlock(m);
+    } else html += mediaBlock(m);
   }
   flush();
   return html;
 }
+
+// Slideshow controls (arrows, dots, keyboard, swipe).
+function show(c, i) {
+  const slides = c.querySelectorAll(".slide"), dots = c.querySelectorAll(".dot"), n = slides.length;
+  i = (i + n) % n;
+  slides.forEach((s, k) => s.classList.toggle("active", k === i));
+  dots.forEach((d, k) => d.classList.toggle("active", k === i));
+  c.querySelector(".count").textContent = `${i + 1} / ${n}`;
+  c.dataset.i = i;
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest(".carousel");
+  if (!c) return;
+  const i = +(c.dataset.i || 0);
+  if (e.target.closest(".next")) show(c, i + 1);
+  else if (e.target.closest(".prev")) show(c, i - 1);
+  else if (e.target.dataset.go) show(c, +e.target.dataset.go);
+});
+document.addEventListener("keydown", (e) => {
+  const c = document.activeElement && document.activeElement.closest && document.activeElement.closest(".carousel");
+  if (!c) return;
+  if (e.key === "ArrowRight") show(c, +(c.dataset.i || 0) + 1);
+  if (e.key === "ArrowLeft") show(c, +(c.dataset.i || 0) - 1);
+});
+let touchX = null;
+document.addEventListener("touchstart", (e) => { if (e.target.closest(".carousel")) touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener("touchend", (e) => {
+  const c = e.target.closest(".carousel");
+  if (!c || touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 40) show(c, +(c.dataset.i || 0) + (dx < 0 ? 1 : -1));
+});
 
 function renderProject() {
   common();
