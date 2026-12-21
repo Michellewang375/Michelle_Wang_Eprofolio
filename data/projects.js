@@ -54,11 +54,7 @@ window.PROJECTS = [
           "A brain-computer interface that pairs gaze (where to look) with EEG (what to do) to control robotic arms, starting with a da Vinci surgical robot. Currently designing and validating the EEG experiment on a 16-channel dry OpenBCI headset. With Lalithkumar Seenivasan.",
       },
     ],
-    media: [
-      { type: "link", url: "projects/bci-surgical/eeg-protocol.pdf", label: "Experiment protocol (PDF)" },
-      { type: "heading", text: "Recording Session" },
-      { type: "video", src: "projects/bci-surgical/eeg-run.mp4", poster: "projects/bci-surgical/eeg-run-poster.jpg", caption: "A test run in the OpenBCI GUI: live EEG time series, FFT, and head plot from the headset" },
-    ],
+    media: [],
   },
   {
     id: "sinus-tracking",
@@ -138,7 +134,11 @@ window.PROJECTS = [
       },
     ],
     toolkit: {"Hardware": ["OpenBCI Cyton + Daisy (16 channels)", "Ultracortex Mark IV dry-electrode headset", "da Vinci surgical robot (target platform)"], "Software": ["Python", "OpenBCI GUI"], "Methods": ["Motor imagery", "Mu/beta band power", "Common spatial patterns (CSP)", "Linear discriminant analysis (LDA)", "Permutation testing", "Experiment design"]},
-    media: [],
+    media: [
+      { type: "link", url: "projects/bci-surgical/eeg-protocol.pdf", label: "Experiment protocol (PDF)" },
+      { type: "heading", text: "Recording Session" },
+      { type: "video", src: "projects/bci-surgical/eeg-run.mp4", poster: "projects/bci-surgical/eeg-run-poster.jpg", caption: "A test run in the OpenBCI GUI: live EEG time series, FFT, and head plot from the headset" },
+    ],
   },
   {
     id: "independent-research",
