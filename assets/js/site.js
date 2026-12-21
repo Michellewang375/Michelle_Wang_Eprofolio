@@ -42,12 +42,12 @@ function renderHome() {
     </div>`;
 
   const GROUPS = [
-    { key: "research", id: "research", title: "Research" },
     { key: "internship", id: "internships", title: "Internships" },
+    { key: "research", id: "research", title: "Research" },
     { key: "project", id: "projects", title: "Projects" },
   ];
   document.getElementById("groups").innerHTML = GROUPS.map((g) => {
-    const items = PROJECTS.filter((p) => (p.category || "project") === g.key);
+    const items = PROJECTS.filter((p) => !p.hidden && (p.category || "project") === g.key);
     if (!items.length) return "";
     return `<section id="${g.id}"><h2 class="section-title">${g.title}</h2><div class="grid">${items
       .map(
@@ -137,7 +137,7 @@ function renderMedia(items) {
   let html = "", photos = [], mode = "grid";
   const flush = () => {
     if (photos.length)
-      html += mode === "carousel" ? carousel(photos) : `<div class="photos">${photos.map(mediaBlock).join("")}</div>`;
+      html += mode === "carousel" ? carousel(photos) : `<div class="photos${photos.length === 1 ? " single" : ""}">${photos.map(mediaBlock).join("")}</div>`;
     photos = [];
   };
   for (const m of items) {
@@ -197,9 +197,15 @@ function renderProject() {
   const links = (p.media || []).filter((m) => m.type === "link");
   const media = (p.media || []).filter((m) => m.type !== "link");
   el.innerHTML = `
-    <p class="back"><a href="index.html#projects">← All projects</a></p>
+    ${(() => {
+      const par = p.parent && PROJECTS.find((x) => x.id === p.parent);
+      return par
+        ? `<p class="back"><a href="project.html?id=${encodeURIComponent(par.id)}">← ${esc(par.org || par.title)}</a></p>`
+        : `<p class="back"><a href="index.html#${{ internship: "internships", research: "research" }[p.category] || "projects"}">← All projects</a></p>`;
+    })()}
     <div class="meta">${[p.role, p.org, p.location, p.dates].filter(Boolean).map(esc).join(" · ")}</div>
     <h1>${esc(p.title)}</h1>
+    ${p.advisors ? `<p class="advisors">${esc(p.advisors)}</p>` : ""}
     ${p.portfolio ? `<p class="portfolio-link"><a href="${esc(p.portfolio.url)}" target="_blank" rel="noopener">${esc(p.portfolio.label || "View portfolio")} ↗</a></p>` : ""}
     <p class="lede">${esc(p.summary)}</p>
     <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
@@ -216,6 +222,20 @@ function renderProject() {
         ? `<h2 class="section-title">Contributions</h2><ul class="highlights">${p.highlights
             .map((h) => `<li>${esc(h)}</li>`)
             .join("")}</ul>`
+        : ""
+    }
+    ${
+      p.children?.length
+        ? `<h2 class="section-title">Projects</h2><div class="children">${p.children
+            .map((c) => {
+              const k = PROJECTS.find((x) => x.id === c.id);
+              if (!k) return "";
+              return `<a class="card child" href="project.html?id=${encodeURIComponent(k.id)}">
+                ${cover(k, "card-cover")}
+                <div class="card-body"><h3>${esc(k.title)}</h3><p>${esc(c.blurb || k.summary)}</p>
+                <span class="more">View project →</span></div></a>`;
+            })
+            .join("")}</div>`
         : ""
     }
     ${(p.sections || [])

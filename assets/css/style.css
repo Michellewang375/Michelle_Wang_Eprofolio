@@ -105,6 +105,10 @@ section { padding: 24px 0 48px; }
 /* Project page */
 .back { margin: 40px 0 24px; font-size: 15px; }
 #project h1 { font-size: 38px; margin-top: 10px; }
+.advisors { margin: -4px 0 10px; color: var(--muted); font-size: 15px; font-style: italic; }
+.children { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 48px; }
+.child .more { font-size: 14px; font-weight: 500; color: var(--accent); }
+@media (max-width: 640px) { .children { grid-template-columns: 1fr; } }
 .portfolio-link { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
 .lede { font-size: 19px; color: var(--muted); margin: 0 0 16px; }
 #project .tags { margin-bottom: 16px; }
@@ -124,6 +128,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .media-note { color: var(--muted); font-size: 15px; margin: 0 0 4px; }
 .media-heading { margin-top: 16px; }
 .photos { columns: 2; column-gap: 14px; }
+.photos.single { columns: 1; }
 .photos .media { break-inside: avoid; margin-bottom: 14px; }
 .photos .media img { transition: opacity 0.15s; }
 .photos .media img:hover { opacity: 0.9; }

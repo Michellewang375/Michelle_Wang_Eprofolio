@@ -21,6 +21,7 @@
 //    { type: "link",    url: "https://github.com/...", label: "Code" }      // shows as a button
 //    { type: "heading", text: "Section name", note: "optional caption" }  // starts a new photo section
 //      add layout: "carousel" to show that section's photos as a slideshow
+//  hidden: true + parent: "<id>" keeps a sub-page off the homepage; list it in the parent's "children"
 //  cardCover: "path.jpg"  (optional) a different image for the homepage card only
 //
 //  "toolkit" lists tools, equipment and skills at the bottom of the page, e.g.
@@ -31,34 +32,108 @@ window.PROJECTS = [
   {
     id: "lcsr-arcade",
     category: "research",
-    title: "Surgical Scene Tracking & Brain-Computer Interfaces",
+    title: "Surgical Robotics Research at the ARCADE Lab",
     org: "JHU LCSR ARCADE Lab",
     role: "Research Assistant",
     location: "Baltimore, MD",
     dates: "Aug 2025 – Present",
-    tags: ["Computer Vision", "EEG", "BCI", "PyTorch", "OpenCV"],
+    advisors: "Advised by Prof. Mathias Unberath",
+    tags: ["Computer Vision", "Brain-Computer Interfaces", "Surgical Robotics"],
     cover: "projects/lcsr-arcade/cover.jpg",
     summary:
-      "Two projects at the Laboratory for Computational Sensing and Robotics: feature tracking for endoscopic sinus surgery, and a gaze + EEG interface for controlling a surgical robot.",
+      "Two projects in the Laboratory for Computational Sensing and Robotics, both aimed at surgical robotics: vision-only feature tracking for endoscopic sinus surgery, and a gaze + EEG interface for controlling a surgical robot.",
+    children: [
+      {
+        id: "sinus-tracking",
+        blurb:
+          "A pipeline that tracks features across endoscopic sinus surgery video with AllTracker and ORB, stores them in a database, and measures how consistently each feature matches from frame to frame, toward updating 3D surgical scene representations from video alone. With Jan Mangulabnan.",
+      },
+      {
+        id: "bci-surgical",
+        blurb:
+          "A brain-computer interface that pairs gaze (where to look) with EEG (what to do) to control robotic arms, starting with a da Vinci surgical robot. Currently designing and validating the EEG experiment on a 16-channel dry OpenBCI headset. With Lalithkumar Seenivasan.",
+      },
+    ],
+    media: [],
+  },
+  {
+    id: "sinus-tracking",
+    category: "research",
+    parent: "lcsr-arcade",
+    hidden: true,
+    title: "Feature Tracking for Endoscopic Sinus Surgery",
+    org: "JHU LCSR ARCADE Lab",
+    role: "Research Assistant",
+    location: "Baltimore, MD",
+    dates: "Aug 2025 – Present",
+    advisors: "With Jan Mangulabnan, under Prof. Mathias Unberath",
+    tags: ["Computer Vision", "Feature Tracking", "PyTorch", "OpenCV", "SQLite"],
+    cover: "projects/sinus-tracking/cover.jpg",
+    summary:
+      "A vision-only pipeline that tracks features across endoscopic sinus surgery video and stores them in a database, toward updating 3D surgical scene representations without external tracking hardware.",
     sections: [
       {
-        heading: "Surgical Scene Reconstruction (with Jan Mangulabnan and Prof. Mathias Unberath)",
+        heading: "Contributions",
         bullets: [
-          "Developing vision-only methods to update 3D surgical scene representations for endoscopic sinus surgery.",
-          "Implementing dense and sparse feature tracking (AllTracker, ORB keypoints) in PyTorch and OpenCV.",
-          "Built a SQL database indexing keypoints, descriptors, and correspondences for large-scale reconstruction updates.",
+          "Built a pipeline that runs AllTracker on endoscopic frames to extract dense keypoints and descriptors, then tracks features over time with ORB (Oriented FAST and Rotated BRIEF).",
+          "Designed a SQLite database that stores each frame's keypoints and descriptors, so features can be queried and compared across frames and sequences.",
+          "Scored feature correspondence with cosine similarity, plotting the strongest (red) and weakest (green) matching keypoints on each frame and logging mean, median, standard deviation, minimum, and maximum per sequence to CSV.",
+          "Visualized descriptors with three-component PCA mapped to RGB, with an eroded mask that keeps only the endoscope's field of view, to compare two databases side by side.",
         ],
       },
       {
-        heading: "Brain-Computer Interface for Surgical Robotics (in progress)",
+        heading: "Results",
         bullets: [
-          "Developing a BCI that pairs gaze (where to look) with EEG (what to do) to control robotic arms, starting with a da Vinci surgical robot.",
-          "Building on a 16-channel dry-electrode OpenBCI headset.",
-          "Designed an EEG protocol and band-power/CSP decoding pipeline for imagined movement directions, with permutation testing.",
+          "Mean descriptor cosine similarity of 0.996 and 0.999 (median 1.0) across frames on two preoperative sinus sequences.",
+          "PCA colors stayed consistent for matching features in textured regions; low-texture regions gave weaker descriptors and gaps in the visualization, which points to where tracking needs help.",
         ],
       },
     ],
-    toolkit: {"Software": ["Python", "PyTorch", "OpenCV", "NumPy", "SQL"], "Methods": ["AllTracker", "ORB keypoints", "Feature matching", "EEG band-power features", "Common spatial patterns (CSP)", "Permutation testing"], "Hardware": ["OpenBCI 16-channel dry-electrode headset", "da Vinci surgical robot"]},
+    toolkit: {"Software": ["Python", "PyTorch", "OpenCV", "NumPy", "SQLite", "scikit-learn", "Matplotlib", "Git"], "Methods": ["AllTracker (dense point tracking)", "ORB keypoints", "Cosine similarity", "Principal component analysis (PCA)", "Image masking"]},
+    media: [
+      { type: "link", url: "https://github.com/Michellewang375/t_alltracker", label: "Code" },
+      { type: "heading", text: "Pipeline" },
+      { type: "image", src: "projects/sinus-tracking/pipeline.jpg", caption: "Two databases are built from AllTracker and ORB tracking, compared with cosine similarity, and visualized with keypoint overlays and PCA" },
+      { type: "heading", text: "Inputs and Outputs", layout: "carousel" },
+      { type: "image", src: "projects/sinus-tracking/input.jpg", caption: "Input: a raw endoscopic sinus frame" },
+      { type: "image", src: "projects/sinus-tracking/masked.jpg", caption: "Masked frame with the AllTracker grid, keeping only the endoscope's field of view" },
+      { type: "image", src: "projects/sinus-tracking/feature-map.jpg", caption: "AllTracker feature map" },
+      { type: "image", src: "projects/sinus-tracking/keypoints.jpg", caption: "Keypoints detected on a frame" },
+      { type: "image", src: "projects/sinus-tracking/tracks.jpg", caption: "Tracked points across frames" },
+      { type: "image", src: "projects/sinus-tracking/extremes.jpg", caption: "Database check: strongest (red) and weakest (green) keypoint correspondences between two frames" },
+      { type: "image", src: "projects/sinus-tracking/pca.jpg", caption: "Side-by-side PCA of descriptors from the two databases; similar colors mean similar features" },
+      { type: "heading", text: "Feature Map Over Time" },
+      { type: "video", src: "projects/sinus-tracking/feature-map.mp4", poster: "projects/sinus-tracking/feature-map-poster.jpg", loop: true, caption: "AllTracker feature map over 50 frames" },
+    ],
+  },
+  {
+    id: "bci-surgical",
+    category: "research",
+    parent: "lcsr-arcade",
+    hidden: true,
+    title: "Brain-Computer Interface for Surgical Robotics",
+    org: "JHU LCSR ARCADE Lab",
+    role: "Research Assistant",
+    location: "Baltimore, MD",
+    dates: "2026 – Present",
+    advisors: "With Lalithkumar Seenivasan, under Prof. Mathias Unberath",
+    tags: ["EEG", "Brain-Computer Interfaces", "Signal Processing", "Machine Learning"],
+    cover: "projects/bci-surgical/cover.jpg",
+    summary:
+      "A surgeon's virtual third arm needs two signals: gaze for where to look, and EEG for which way to move. This project tests the EEG half first: can a classifier recover an imagined up, down, left, or right from a 16-channel dry-electrode headset? In progress.",
+    sections: [
+      {
+        heading: "Contributions",
+        bullets: [
+          "Designed the EEG experiment protocol: three conditions (body-part mapping, direction imagery, and a cue-only control), 160 cued trials per visit in four blocks, and pass/fail gates from signal quality through four-class decoding.",
+          "Built the analysis pipeline: bad-channel detection, common average reference, 60 Hz notch, artifact rejection, then band-power + LDA, filter-bank CSP + LDA, and exploratory delta-band classifiers.",
+          "Evaluated with leave-one-block-out cross-validation and label-shuffling permutation tests, plus controls (cue-only and frontal-only classifiers) that rule out decoding the cue or eye movements.",
+          "Validated the pipeline on synthetic recordings: with a planted motor-imagery signal it reached 86% four-class and 99% left-vs-right accuracy, and stayed near chance on noise-only data.",
+          "Planned replication on public datasets (Meng et al. 2016 and a dry Ultracortex dataset) before collecting new data.",
+        ],
+      },
+    ],
+    toolkit: {"Hardware": ["OpenBCI Cyton + Daisy (16 channels)", "Ultracortex Mark IV dry-electrode headset", "da Vinci surgical robot (target platform)"], "Software": ["Python", "OpenBCI GUI"], "Methods": ["Motor imagery", "Mu/beta band power", "Common spatial patterns (CSP)", "Linear discriminant analysis (LDA)", "Permutation testing", "Experiment design"]},
     media: [],
   },
   {
@@ -259,7 +334,7 @@ window.PROJECTS = [
     ],
     toolkit: {"Components": ["SN74HC21 4-input AND gates", "D flip-flops (74LS175)", "4-bit adders", "2:1 multiplexers", "7-segment displays and drivers", "Slide switches", "LEDs and resistors"], "Tools": ["Logic simulator", "CAD and 3D printing", "Breadboarding", "Digital multimeter"], "Concepts": ["Mealy state machines", "Sequential logic", "Binary to BCD conversion"]},
     media: [
-      { type: "link", url: "projects/dots-and-boxes/report.pdf", label: "Final report (PDF)" },
+      { type: "link", url: "projects/dots-and-boxes/report.pdf", label: "Report (PDF)" },
       { type: "heading", text: "Our Machine", layout: "carousel" },
       { type: "image", src: "projects/dots-and-boxes/machine-1.jpg", caption: "Final hardware: game board display, connector board, and scoring system" },
       { type: "image", src: "projects/dots-and-boxes/machine-2.jpg", caption: "The full machine" },
