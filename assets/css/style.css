@@ -58,7 +58,7 @@ h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 8p
 .btn:hover { text-decoration: none; border-color: var(--text); transform: translateY(-1px); }
 
 /* Sections */
-section { padding: 24px 0 48px; }
+section { padding: 24px 0 48px; scroll-margin-top: 64px; }
 .section-title {
   font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--muted); margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--faint);

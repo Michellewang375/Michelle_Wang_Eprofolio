@@ -20,6 +20,11 @@ window.SITE = {
   interests: ["Surgical Robotics", "Robot Manipulation", "Brain-Computer Interfaces", "Computer Vision"],
 
   // Your name is bolded automatically wherever "M. Wang" appears.
+  awards: [
+    { title: "United States Presidential Scholars Program", detail: "California candidate (2025)" },
+    { title: "Monterey Science Fair", detail: "Special IEEE award (2024), 2nd place in physics and astronomy (2024), US Air Force Award (2024), special IEEE award (2023)" },
+  ],
+
   publications: [
     {
       authors: "U. Demir, C. Chen, A. Zhao, N. Wang, M. Wang, D. Li",
@@ -32,14 +37,14 @@ window.SITE = {
       authors: "M. Wang",
       title: "Experimentation of noise on quantum Monte Carlo tree search",
       venue: "Journal of Biomedical Data Science, vol. 4, no. 2, pp. 39–50, 2024",
-      pdf: "",
+      pdf: "files/quantum-mcts-paper.pdf",
       link: "",
     },
     {
       authors: "M. Wang",
       title: "Categorizing pain intensity through facial recognition using deep learning",
       venue: "Proc. 3rd Int. Signal Processing, Communications and Engineering Management Conf., Montreal, QC, 2023, pp. 484–490",
-      pdf: "",
+      pdf: "files/pain-intensity-paper.pdf",
       link: "",
     },
   ],

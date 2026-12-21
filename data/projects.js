@@ -54,7 +54,10 @@ window.PROJECTS = [
           "A brain-computer interface that pairs gaze (where to look) with EEG (what to do) to control robotic arms, starting with a da Vinci surgical robot. Currently designing and validating the EEG experiment on a 16-channel dry OpenBCI headset. With Lalithkumar Seenivasan.",
       },
     ],
-    media: [],
+    media: [
+      { type: "heading", text: "Recording Session" },
+      { type: "video", src: "projects/bci-surgical/eeg-run.mp4", poster: "projects/bci-surgical/eeg-run-poster.jpg", caption: "A test run in the OpenBCI GUI: live EEG time series, FFT, and head plot from the headset" },
+    ],
   },
   {
     id: "sinus-tracking",
@@ -144,16 +147,36 @@ window.PROJECTS = [
     role: "Researcher",
     location: "Irvine, CA",
     dates: "Jun 2022 – Nov 2023",
-    tags: ["Deep Learning", "YOLOv7", "InceptionV3", "Healthcare"],
+    tags: ["Deep Learning", "Computer Vision", "InceptionV3", "Healthcare"],
     cover: "projects/independent-research/cover.jpg",
     summary:
-      "Machine learning to help reduce ER overcrowding and improve early monitoring of ICU patients by estimating pain intensity from facial expressions.",
-    highlights: [
-      "Built and trained facial-analysis models (SVM, YOLOv7, InceptionV3, grayscale preprocessing) on 65,000+ images, reaching 70% accuracy.",
-      "Published at the 3rd Int. Signal Processing, Communications and Engineering Management Conference (2023).",
+      "Deep learning that rates a patient's pain on a 1–5 scale from their facial expression, to help emergency departments prioritize patients and let ICUs monitor pain without constant supervision.",
+    sections: [
+      {
+        heading: "Contributions",
+        bullets: [
+          "Framed the problem around emergency department overcrowding and ICU monitoring, mapping pain to the 1–5 intensity scale of the McGill Pain Questionnaire.",
+          "Built the data pipeline: turned UNBC-McMaster shoulder-pain videos into frames, located faces with YOLOv7/YOLOv5 and OpenCV, and converted images to grayscale to reduce skin-tone bias and distractions.",
+          "Trained and compared five CNN architectures (VGG16, VGG19, ResNet50, InceptionV3, MobileNet) for 50 epochs on an RTX 2080 Ti GPU; InceptionV3 reached the best validation accuracy at 84.8%.",
+          "Tuned six optimizers (SGD, RMSprop, Adagrad, Adadelta, Adam, Adamax) and three learning rates; Adam at 0.0001 gave the best validation accuracy, 85.7%, with early stopping to limit overfitting.",
+          "Tested the model on the Delaware Pain Database across Asian, Black, and White faces to check for racial bias, reaching 59–73% accuracy per pain level, and traced the weaker levels to eyes-closed images and limited severe-pain data.",
+          "Wrote and published the paper, and presented the work as an oral presentation at the Northern California JSHS.",
+        ],
+      },
+    ],
+    recognition: [
+      "Published at the 3rd International Signal Processing, Communications and Engineering Management Conference, Montreal, 2023",
+      "Northern California Junior Science and Humanities Symposium (JSHS), oral presentation, 2023",
+      "Monterey Science Fair: special IEEE award, 2023",
     ],
     toolkit: {"Software": ["Python", "YOLOv7", "InceptionV3", "SVM"], "Methods": ["Convolutional neural networks", "Image preprocessing", "Model training and evaluation"]},
-    media: [],
+    media: [
+      { type: "link", url: "files/pain-intensity-paper.pdf", label: "Paper (PDF)" },
+      { type: "link", url: "projects/independent-research/poster.pdf", label: "Poster (PDF)" },
+      { type: "link", url: "projects/independent-research/jshs-presentation.pdf", label: "JSHS slides (PDF)" },
+      { type: "heading", text: "Poster" },
+      { type: "image", src: "projects/independent-research/poster.jpg", caption: "Research poster" },
+    ],
   },
   {
     id: "pioneer-quantum",
@@ -163,16 +186,38 @@ window.PROJECTS = [
     role: "Researcher",
     location: "Irvine, CA",
     dates: "Jun – Aug 2023",
-    tags: ["Quantum Computing", "Qiskit", "MCTS"],
+    advisors: "Introduced to quantum computing by Prof. Anthony Hoffman (University of Notre Dame); independent project",
+    tags: ["Quantum Computing", "Qiskit", "Monte Carlo Tree Search"],
     cover: "projects/pioneer-quantum/cover.jpg",
     summary:
-      "Studied how noise affects Monte Carlo tree search run with quantum computation methods, advised by Prof. Anthony Hoffman (University of Notre Dame).",
-    highlights: [
-      "Simulated a one-dimensional quantum harmonic oscillator in Qiskit under three noise models: readout error, bit-flip noise with tensor product, and amplitude damping.",
-      "Published in the Journal of Biomedical Data Science, vol. 4, no. 2 (2024).",
+      "Tested how three quantum noise models affect a Monte Carlo tree search, to find which noise model keeps a quantum decision-tree search accurate enough for diagnostic AI.",
+    sections: [
+      {
+        heading: "Contributions",
+        bullets: [
+          "Designed and carried out the study independently, from the initial idea to the conclusions, after an 8-hour introduction to quantum circuits, gates, noise, state vectors, entanglement, and core quantum algorithms.",
+          "Implemented a Monte Carlo tree search in Qiskit that estimates the ground-state energy of a one-dimensional quantum harmonic oscillator, run for 100 trials of 3,048 nodes with a step size of 0.1.",
+          "Simulated three noise models (readout error, bit-flip noise with tensor product, and amplitude damping) at low and high error rates and compared each against a noise-free baseline.",
+          "Found readout error (rate 0.0001) closest to the noise-free result, with estimated energies of -0.07 to 0.1 and best child-node values of 1,470–1,550, making it the most suitable noise model for MCTS in diagnostic AI.",
+          "Wrote and published the paper, and presented the work at the Junior Science and Humanities Symposium (JSHS) and the California Science and Engineering Fair (CSEF).",
+        ],
+      },
+    ],
+    recognition: [
+      "Published in the Journal of Biomedical Data Science, vol. 4, no. 2, 2024",
+      "Junior Science and Humanities Symposium (JSHS), poster presentation, 2024",
+      "California Science and Engineering Fair (CSEF), 2024",
+      "Monterey Science Fair: special IEEE award, 2nd place in physics and astronomy, and US Air Force Award, 2024",
     ],
     toolkit: {"Software": ["Python", "Qiskit", "Jupyter Notebook"], "Methods": ["Monte Carlo tree search", "Quantum noise modeling (readout, bit-flip, amplitude damping)", "Quantum simulation"]},
-    media: [],
+    media: [
+      { type: "link", url: "files/quantum-mcts-paper.pdf", label: "Paper (PDF)" },
+      { type: "link", url: "projects/pioneer-quantum/csef-presentation.pdf", label: "CSEF slides (PDF)" },
+      { type: "link", url: "projects/pioneer-quantum/research-notebook.pdf", label: "Research notebook (PDF)" },
+      { type: "heading", text: "Presenting" },
+      { type: "video", src: "projects/pioneer-quantum/jshs-presenting.mp4", poster: "projects/pioneer-quantum/jshs-presenting-poster.jpg", caption: "Presenting the poster at JSHS" },
+      { type: "video", src: "projects/pioneer-quantum/poster-presentation.mp4", poster: "projects/pioneer-quantum/poster-presentation-poster.jpg", caption: "Recorded poster presentation" },
+    ],
   },
 
   // ───────────── INTERNSHIPS ─────────────

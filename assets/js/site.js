@@ -65,6 +65,12 @@ function renderHome() {
       .join("")}</div></section>`;
   }).join("");
 
+  const aw = document.getElementById("award-list");
+  if (aw && SITE.awards)
+    aw.innerHTML = SITE.awards
+      .map((a) => `<li><div class="pub-title">${esc(a.title)}</div><div class="pub-authors">${esc(a.detail)}</div></li>`)
+      .join("");
+
   document.getElementById("pub-list").innerHTML = SITE.publications
     .map(
       (x) => `
@@ -82,6 +88,12 @@ function renderHome() {
     </li>`
     )
     .join("");
+
+  // Sections are drawn by script, so jump to #research etc. once they exist.
+  if (location.hash) {
+    const t = document.querySelector(location.hash);
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+  }
 }
 
 function mediaBlock(m) {
@@ -201,7 +213,10 @@ function renderProject() {
       const par = p.parent && PROJECTS.find((x) => x.id === p.parent);
       return par
         ? `<p class="back"><a href="project.html?id=${encodeURIComponent(par.id)}">← ${esc(par.org || par.title)}</a></p>`
-        : `<p class="back"><a href="index.html#${{ internship: "internships", research: "research" }[p.category] || "projects"}">← All projects</a></p>`;
+        : (() => {
+            const [hash, label] = { internship: ["internships", "All internships"], research: ["research", "All research"] }[p.category] || ["projects", "All projects"];
+            return `<p class="back"><a href="index.html#${hash}">← ${label}</a></p>`;
+          })();
     })()}
     <div class="meta">${[p.role, p.org, p.location, p.dates].filter(Boolean).map(esc).join(" · ")}</div>
     <h1>${esc(p.title)}</h1>
@@ -246,6 +261,13 @@ function renderProject() {
             .join("")}</ul>`
       )
       .join("")}
+    ${
+      p.recognition?.length
+        ? `<h2 class="section-title">Presentations, Publications &amp; Awards</h2><ul class="highlights">${p.recognition
+            .map((h) => `<li>${esc(h)}</li>`)
+            .join("")}</ul>`
+        : ""
+    }
     ${media.length ? (media[0].type === "heading" ? "" : `<h2 class="section-title">Media</h2>`) + `<div class="gallery">${renderMedia(media)}</div>` : ""}
     ${
       p.toolkit
