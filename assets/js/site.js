@@ -128,7 +128,9 @@ function carousel(items) {
   const slides = items
     .map(
       (m, i) => `<figure class="slide${i ? "" : " active"}">
-        <a href="${esc(m.src)}" target="_blank" rel="noopener"><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy"></a>
+        ${m.type === "video"
+          ? `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} controls playsinline muted preload="metadata"${m.loop ? " loop" : ""}></video>`
+          : `<a href="${esc(m.src)}" target="_blank" rel="noopener"><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy"></a>`}
         <figcaption>${esc(m.caption || "")}</figcaption></figure>`
     )
     .join("");
@@ -147,14 +149,16 @@ function renderMedia(items) {
   let html = "", photos = [], mode = "grid";
   const flush = () => {
     if (photos.length)
-      html += mode === "carousel" ? carousel(photos) : `<div class="photos${photos.length === 1 ? " single" : ""}">${photos.map(mediaBlock).join("")}</div>`;
+      html += mode === "carousel" ? carousel(photos)
+        : mode === "cameras" ? `<div class="cams">${photos.map(mediaBlock).join("")}</div>`
+        : `<div class="photos${photos.length === 1 ? " single" : ""}">${photos.map(mediaBlock).join("")}</div>`;
     photos = [];
   };
   for (const m of items) {
-    if (m.type === "image") { photos.push(m); continue; }
+    if (m.type === "image" || (m.type === "video" && mode === "carousel")) { photos.push(m); continue; }
     flush();
     if (m.type === "heading") {
-      mode = m.layout === "carousel" ? "carousel" : "grid";
+      mode = m.layout === "carousel" || m.layout === "cameras" ? m.layout : "grid";
       html += `<div class="media-heading"><h2 class="section-title">${esc(m.text)}</h2>${m.note ? `<p class="media-note">${esc(m.note)}</p>` : ""}</div>`;
     } else html += mediaBlock(m);
   }
@@ -166,7 +170,11 @@ function renderMedia(items) {
 function show(c, i) {
   const slides = c.querySelectorAll(".slide"), dots = c.querySelectorAll(".dot"), n = slides.length;
   i = (i + n) % n;
-  slides.forEach((s, k) => s.classList.toggle("active", k === i));
+  slides.forEach((s, k) => {
+    s.classList.toggle("active", k === i);
+    const v = s.querySelector("video");
+    if (v && k !== i) v.pause();
+  });
   dots.forEach((d, k) => d.classList.toggle("active", k === i));
   c.querySelector(".count").textContent = `${i + 1} / ${n}`;
   c.dataset.i = i;
