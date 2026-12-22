@@ -138,7 +138,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .carousel .slides { position: relative; background: #f2f2f0; border-radius: var(--radius); border: 1px solid var(--faint); overflow: hidden; }
 .carousel .slide { display: none; margin: 0; }
 .carousel .slide.active { display: block; }
-.carousel .slide img { width: 100%; height: 520px; object-fit: contain; background: #111; }
+.carousel .slide img { width: 100%; height: 520px; object-fit: contain; background: #f2f2f0; }
 .carousel figcaption { margin: 0; padding: 12px 16px; font-size: 15px; color: var(--text); background: var(--surface); border-top: 1px solid var(--faint); min-height: 46px; }
 .carousel .nav {
   position: absolute; top: 260px; transform: translateY(-50%);

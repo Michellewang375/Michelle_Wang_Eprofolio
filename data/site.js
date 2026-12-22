@@ -30,7 +30,7 @@ window.SITE = {
       authors: "U. Demir, C. Chen, A. Zhao, N. Wang, M. Wang, D. Li",
       title: "Rethinking video generation: Overcoming the limits of pretrained models",
       venue: "Proc. Int. Conf. Computing, Networking and Communications (ICNC), Honolulu, HI, 2025, pp. 617–621",
-      pdf: "", // e.g. "files/rethinking-video-generation.pdf"
+      pdf: "files/rethinking-video-generation-paper.pdf", // e.g. "files/rethinking-video-generation.pdf"
       link: "",
     },
     {

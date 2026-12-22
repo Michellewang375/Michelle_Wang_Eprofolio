@@ -262,22 +262,64 @@ window.PROJECTS = [
   {
     id: "tcl-video",
     category: "internship",
-    title: "Extending Text-to-Video Diffusion",
+    title: "Arbitrary-Size Text-to-Video Generation",
     org: "TCL Research America",
     role: "Research Intern",
     location: "San Jose, CA",
     dates: "Jul 2024 – Feb 2025",
-    tags: ["Diffusion", "LoRA", "Generative Video"],
+    advisors: "With Ugur Demir and Prof. Aggelos K. Katsaggelos (Northwestern University)",
+    tags: ["Generative AI", "Diffusion Models", "Video Generation", "Computer Vision"],
     cover: "projects/tcl-video/cover.jpg",
     summary:
-      "A three-stage pipeline that improves text-to-video diffusion quality at arbitrary resolutions and lengths.",
-    highlights: [
-      "Extended clips from 16 to 30+ frames with frame interpolation.",
-      "Expanded video size from 512×512 to 512×1028 through outpainting while keeping quality with LoRA.",
-      "Presented to 100+ researchers in the main program at ICNC 2025 in Hawaii.",
+      "Text-to-video diffusion models are trained on small, square, 16-frame clips and break down when asked for other sizes or lengths. We built a three-stage pipeline that generates videos at any size and length from existing pretrained models, with no retraining, and published it at ICNC 2025.",
+    sections: [
+      {
+        heading: "Contributions",
+        bullets: [
+          "Co-developed a modular three-stage pipeline: AnimateDiff generates a 512×512, 16-frame base video, a video-aware outpainting model extends it to the target size, and frame interpolation adds in-between frames for longer, smoother motion.",
+          "Extended videos from 512×512 to 1024×512 and 512×1024 and from 16 to 28+ frames while keeping the original subject, context, and texture, where AnimateDiff alone distorts the subject when forced to those sizes.",
+          "Worked on keeping each stage temporally consistent, so outpainted regions stay coherent across frames without flicker and interpolated frames follow the existing motion.",
+          "Compared our results against AnimateDiff's native and forced-size outputs, and documented limits such as fine-detail loss far from the original frame at extreme sizes.",
+          "Co-authored the paper and presented the work to 100+ researchers in the main program of ICNC 2025 in Honolulu.",
+        ],
+      },
+      {
+        heading: "Pipeline",
+        bullets: [
+          "Base video: AnimateDiff turns the text prompt into a 512×512, 16-frame video at the size it was trained on.",
+          "Spatial extension: a video-aware outpainting model processes the whole clip at once and fills in new content beyond the original borders, guided by the same prompt.",
+          "Temporal extension: frame interpolation generates new frames between existing ones to reach the desired length and smooth the motion.",
+          "Each stage uses an existing pretrained model, so the pipeline needs no extra training, runs without large compute clusters, and any stage can be swapped for a better model later.",
+        ],
+      },
+      {
+        heading: "Results",
+        bullets: [
+          "At 1024×512 and 512×1024 with 28 frames, AnimateDiff on its own changes the scene, producing out-of-proportion subjects or degraded textures.",
+          "Our pipeline reaches the same sizes while keeping the base video's subject, context, and texture quality.",
+          "Quality holds across a wide range of sizes, with gradual loss of fine detail only when the target is far larger than the 512×512 training size.",
+        ],
+      },
     ],
-    toolkit: {"Methods": ["Text-to-video diffusion", "LoRA fine-tuning", "Frame interpolation", "Video outpainting"]},
-    media: [],
+    recognition: [
+      "Published in Proc. Int. Conf. Computing, Networking and Communications (ICNC), Honolulu, HI, 2025, pp. 617–621",
+      "Presented in the main program of ICNC 2025 to 100+ researchers",
+    ],
+    toolkit: {"Models": ["Stable Diffusion", "AnimateDiff", "Video outpainting", "Video frame interpolation"], "Methods": ["Text-to-video diffusion", "Latent diffusion", "LoRA", "Temporal consistency"]},
+    media: [
+      { type: "link", url: "files/rethinking-video-generation-paper.pdf", label: "Paper (PDF)" },
+      { type: "link", url: "projects/tcl-video/slides.pdf", label: "Slides (PDF)" },
+      { type: "link", url: "https://youtu.be/xOs99rVCIi4?t=510", label: "Presentation video" },
+      { type: "heading", text: "Pipeline Figures", layout: "carousel" },
+      { type: "image", src: "projects/tcl-video/pipeline.jpg", caption: "Three-stage pipeline: text-to-video generation, video outpainting, and frame interpolation" },
+      { type: "image", src: "projects/tcl-video/outpainting.jpg", caption: "Video outpainting: square base frames extended to a wider size" },
+      { type: "image", src: "projects/tcl-video/interpolation.jpg", caption: "Frame interpolation: new frames (red) generated between existing ones" },
+      { type: "heading", text: "Results Comparison" },
+      { type: "image", src: "projects/tcl-video/results.jpg", caption: "Top: AnimateDiff at its native size. Middle: AnimateDiff forced to a larger size loses the scene. Bottom: our pipeline keeps it." },
+      { type: "heading", text: "ICNC 2025 Presentation" },
+      { type: "image", src: "projects/tcl-video/icnc-presenting.jpg", caption: "Presenting at ICNC 2025 in Honolulu" },
+      { type: "youtube", id: "xOs99rVCIi4", start: 510, caption: "Full presentation recording. My part begins at 8:30." },
+    ],
   },
 
   // ───────────── PROJECTS ─────────────

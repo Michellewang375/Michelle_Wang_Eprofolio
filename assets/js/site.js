@@ -108,9 +108,7 @@ function mediaBlock(m) {
         m.loop ? " autoplay muted loop" : ""
       }></video>${cap}</figure>`;
     case "youtube":
-      return `<figure class="media"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(
-        m.id
-      )}" title="${esc(m.caption || "Video")}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe></div>${cap}</figure>`;
+      return `<figure class="media"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.id)}${m.start ? `?start=${+m.start}` : ""}" title="${esc(m.caption || "Video")}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe></div>${cap}</figure>`;
     case "drive":
       return `<figure class="media"><div class="embed"><iframe src="https://drive.google.com/file/d/${esc(
         m.id
