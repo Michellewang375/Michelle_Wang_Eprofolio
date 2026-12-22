@@ -6,18 +6,21 @@ window.SITE = {
   name: "Michelle Wang",
   tagline: "Computer Science & Electrical Engineering at Johns Hopkins",
   intro:
-    "I work on robot manipulation, brain-computer interfaces, and computer vision for surgical robotics. " +
-    "Currently a research assistant in the LCSR ARCADE Lab; previously a robotics intern at Certis and a research intern at TCL Research America.",
+    "I am an undergraduate in Computer Science and Electrical Engineering at Johns Hopkins University, with research interests in surgical robotics, robotic manipulation, and AI. " +
+    "As a research assistant in the LCSR ARCADE Lab under Prof. Mathias Unberath, I work on vision-based 3D scene reconstruction for endoscopic sinus surgery and on a brain-computer interface that combines EEG and gaze to control a da Vinci surgical robot. " +
+    "As a robotics intern at Certis, I deployed and benchmarked a vision-language-action model on a dual-arm robot and built a world-model pipeline that predicts how a scene will move. " +
+    "Previously, at TCL Research America, I co-authored an ICNC 2025 paper on arbitrary-size text-to-video generation, and I have published independent research on deep-learning pain detection and noise in quantum Monte Carlo tree search.",
   photo: "assets/img/headshot.jpg", // optional — delete the file path ("") to hide
 
   links: [
-    { label: "Email", url: "mailto:mwang216@jh.edu" },
+    { label: "School Email", url: "mailto:mwang216@jh.edu" },
+    { label: "Personal Email", url: "mailto:michellewang375@gmail.com" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/michelle-wang-7769b6353/" },
     { label: "GitHub", url: "https://github.com/Michellewang375" },
     { label: "Resume", url: "files/resume.pdf" },
   ],
 
-  interests: ["Surgical Robotics", "Robot Manipulation", "Brain-Computer Interfaces", "Computer Vision"],
+  interests: ["Surgical Robotics", "Robotic Manipulation", "Artificial Intelligence"],
 
   // Your name is bolded automatically wherever "M. Wang" appears.
   awards: [

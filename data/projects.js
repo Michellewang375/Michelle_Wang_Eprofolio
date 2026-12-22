@@ -396,7 +396,7 @@ window.PROJECTS = [
       "Published in Proc. Int. Conf. Computing, Networking and Communications (ICNC), Honolulu, HI, 2025, pp. 617–621",
       "Presented in the main program of ICNC 2025 to 100+ researchers",
     ],
-    toolkit: {"Models": ["Stable Diffusion", "AnimateDiff", "Video outpainting models", "Frame interpolation models"], "Methods": ["Video frame interpolation", "Text-to-video diffusion", "Latent diffusion", "LoRA", "Temporal consistency"]},
+    toolkit: {"Models": ["Stable Diffusion", "AnimateDiff", "FILM (frame interpolation)", "Video outpainting models"], "Methods": ["Video frame interpolation", "Text-to-video diffusion", "Latent diffusion", "LoRA", "Temporal consistency"]},
     media: [
       { type: "link", url: "files/rethinking-video-generation-paper.pdf", label: "Paper (PDF)" },
       { type: "link", url: "projects/tcl-video/slides.pdf", label: "Slides (PDF)" },
