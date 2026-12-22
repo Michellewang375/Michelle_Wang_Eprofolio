@@ -57,7 +57,7 @@ function renderHome() {
         <div class="card-body">
           <div class="meta">${[p.org, p.dates].filter(Boolean).map(esc).join(" · ")}</div>
           <h3>${esc(p.title)}</h3>
-          <p>${esc(p.summary)}</p>
+          <p>${esc(p.cardSummary || p.summary)}</p>
           <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         </div>
       </a>`
@@ -147,8 +147,8 @@ function carousel(items) {
   </div>`;
 }
 
-function renderMedia(items) {
-  let html = "", photos = [], mode = "grid";
+function renderMedia(items, start = "grid") {
+  let html = "", photos = [], mode = start;
   const flush = () => {
     if (photos.length)
       html += mode === "carousel" ? carousel(photos)
@@ -267,7 +267,7 @@ function renderProject() {
         (sec) =>
           `<h2 class="section-title">${esc(sec.heading)}</h2><ul class="highlights">${sec.bullets
             .map((h) => `<li>${esc(h)}</li>`)
-            .join("")}</ul>${sec.link ? `<p class="inline-link"><a class="btn" href="${esc(sec.link.url)}"${linkAttrs(sec.link.url)}>${esc(sec.link.label)}</a></p>` : ""}`
+            .join("")}</ul>${sec.media ? `<div class="gallery section-media">${renderMedia(sec.media, sec.layout)}</div>` : ""}${sec.link ? `<p class="inline-link"><a class="btn" href="${esc(sec.link.url)}"${linkAttrs(sec.link.url)}>${esc(sec.link.label)}</a></p>` : ""}`
       )
       .join("")}
     ${

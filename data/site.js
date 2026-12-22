@@ -6,10 +6,9 @@ window.SITE = {
   name: "Michelle Wang",
   tagline: "Computer Science & Electrical Engineering at Johns Hopkins",
   intro:
-    "I am an undergraduate in Computer Science and Electrical Engineering at Johns Hopkins University, with research interests in surgical robotics, robotic manipulation, and AI. " +
-    "As a research assistant in the LCSR ARCADE Lab under Prof. Mathias Unberath, I work on vision-based 3D scene reconstruction for endoscopic sinus surgery and on a brain-computer interface that combines EEG and gaze to control a da Vinci surgical robot. " +
-    "As a robotics intern at Certis, I deployed and benchmarked a vision-language-action model on a dual-arm robot and built a world-model pipeline that predicts how a scene will move. " +
-    "Previously, at TCL Research America, I co-authored an ICNC 2025 paper on arbitrary-size text-to-video generation, and I have published independent research on deep-learning pain detection and noise in quantum Monte Carlo tree search.",
+    "I study Computer Science and Electrical Engineering at Johns Hopkins University, focusing on surgical robotics, robotic manipulation, and AI. " +
+    "I am a research assistant in the LCSR ARCADE Lab, working on vision-based 3D reconstruction for sinus surgery and an EEG- and gaze-based interface for surgical robot control. " +
+    "Previously, I was a robotics intern at Certis, working on vision-language-action models and world models, and a research intern at TCL Research America, where I co-authored an ICNC 2025 paper on video generation.",
   photo: "assets/img/headshot.jpg", // optional — delete the file path ("") to hide
 
   links: [

@@ -44,7 +44,9 @@ nav a:hover { color: var(--text); text-decoration: none; }
 .headshot { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 8px; }
 .tagline { font-size: 18px; color: var(--muted); margin: 0 0 16px; }
-.intro { max-width: 640px; margin: 0 0 20px; }
+.intro { max-width: none; margin: 0 0 20px; }
+.hero > div { flex: 1; }
+.section-media { margin: 20px 0 36px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .chip { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }

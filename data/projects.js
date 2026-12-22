@@ -40,6 +40,7 @@ window.PROJECTS = [
     advisors: "Advised by Prof. Mathias Unberath",
     tags: ["Computer Vision", "Brain-Computer Interfaces", "Surgical Robotics"],
     cover: "projects/lcsr-arcade/cover.jpg",
+    cardSummary: "Vision-based feature tracking for sinus surgery and a gaze + EEG interface for surgical robot control.",
     summary:
       "Two projects in the Laboratory for Computational Sensing and Robotics, both aimed at surgical robotics: vision-only feature tracking for endoscopic sinus surgery, and a gaze + EEG interface for controlling a surgical robot.",
     children: [
@@ -150,6 +151,7 @@ window.PROJECTS = [
     dates: "Jun 2022 – Nov 2023",
     tags: ["Deep Learning", "Computer Vision", "InceptionV3", "Healthcare"],
     cover: "projects/independent-research/cover.jpg",
+    cardSummary: "Deep learning that rates pain intensity on a 1–5 scale from facial expressions.",
     summary:
       "Deep learning that rates a patient's pain on a 1–5 scale from their facial expression, to help emergency departments prioritize patients and let ICUs monitor pain without constant supervision.",
     sections: [
@@ -196,6 +198,7 @@ window.PROJECTS = [
     advisors: "Introduced to quantum computing by Prof. Anthony Hoffman (University of Notre Dame); independent project",
     tags: ["Quantum Computing", "Qiskit", "Monte Carlo Tree Search"],
     cover: "projects/pioneer-quantum/cover.jpg",
+    cardSummary: "How three quantum noise models affect the accuracy of a quantum Monte Carlo tree search.",
     summary:
       "Tested how three quantum noise models affect a Monte Carlo tree search, to find which noise model keeps a quantum decision-tree search accurate enough for diagnostic AI.",
     sections: [
@@ -242,6 +245,7 @@ window.PROJECTS = [
     dates: "Jun – Aug 2026",
     tags: ["ROS 2", "VLA", "Manipulation", "World Models", "TensorRT"],
     cover: "projects/certis-vla/cover.jpg",
+    cardSummary: "Deployed and benchmarked a VLA model on a dual-arm robot and built a live world-model pipeline.",
     summary:
       "Brought up Galaxea's R1 Pro, a wheeled robot with two 7-DoF arms, for learning-based manipulation. I deployed the G0.5 vision-language-action (VLA) model zero-shot and benchmarked it on six tabletop tasks. I also collected demonstrations in VR and in simulation, and built a live world-model pipeline that predicts how the scene will move from the robot's head stereo cameras.",
     sections: [
@@ -269,22 +273,28 @@ window.PROJECTS = [
       {
         heading: "Demos",
         bullets: [
-          "Fold clothes",
-          "Keyboard",
-          "Pick up the pen (73% success)",
           "Put the umbrella in the box (85% success)",
-          "Put the umbrella on the box (80% success)",
           "Pick up the umbrella (85% success)",
+          "Put the umbrella on the box (80% success)",
+          "Pick up the pen (73% success)",
+          "Keyboard",
+          "Fold clothes",
         ],
         link: { url: "project.html?id=certis-demos", label: "Photos and videos of every trial →" },
       },
       {
         heading: "World Model Pipeline",
         bullets: [
-          "The robot streams its head stereo pair to the workstation, where FoundationStereo turns it into a dense depth map and colored point cloud of the scene.",
-          "PointWorld combines that scene cloud with the robot's own points (from its URDF and forward kinematics) to predict how the points will move a number of steps into the future.",
-          "Exported FoundationStereo to TensorRT, fixing a mixed FP16/FP32 precision mismatch (kept FP32, since FP16 was too noisy) and rebuilding the engine for the 1920×1536 camera instead of the default 672×448.",
-          "Got PointWorld running on the R1 Pro: rebuilt PyTorch for the Blackwell GPU in every CUDA environment, rewrote the URDF's ROS package:// mesh paths, routed inference through the right normalization domain of the checkpoint, and fed it the RGB, depth, and camera intrinsics it expects.",
+          "Streamed the robot's head stereo pair to the workstation, where FoundationStereo builds a dense depth map and colored point cloud, and NVIDIA PointWorld combines it with the robot's URDF to predict where each point will move.",
+          "Exported FoundationStereo to TensorRT, fixing FP16/FP32 precision and input-size mismatches.",
+          "Ported PointWorld to the R1 Pro: PyTorch builds for the Blackwell GPU, URDF mesh paths, checkpoint normalization, and the camera inputs it expects.",
+        ],
+        layout: "carousel",
+        media: [
+          { type: "image", src: "projects/certis-vla/foundationstereo.jpg", caption: "FoundationStereo: dense, colored point cloud from the head stereo pair (same frame as the PointWorld result)" },
+          { type: "image", src: "projects/certis-vla/pointworld.jpg", caption: "PointWorld on the same frame: predicted future points (red) with displacement lines (orange)" },
+          { type: "video", src: "projects/certis-vla/pointworld-2.mp4", poster: "projects/certis-vla/pointworld-2-poster.jpg", caption: "PointWorld running live on the tabletop scene: predicted future points shown in red." },
+          { type: "video", src: "projects/certis-vla/pointworld.mp4", poster: "projects/certis-vla/pointworld-poster.jpg", caption: "Live PointWorld output. Red points are the scene predicted a set number of steps into the future; orange lines map each future point back to its current position." },
         ],
       },
     ],
@@ -305,11 +315,6 @@ window.PROJECTS = [
       { type: "image", src: "projects/certis-vla/cam-left.jpg", caption: "Left camera" },
       { type: "image", src: "projects/certis-vla/cam-right.jpg", caption: "Right camera" },
       { type: "image", src: "projects/certis-vla/cam-head.jpg", caption: "Head camera, streamed live to the teleop interface" },
-      { type: "heading", text: "World Models", layout: "carousel", note: "FoundationStereo and PointWorld below are both computed from the same head-camera frame." },
-      { type: "image", src: "projects/certis-vla/foundationstereo.jpg", caption: "FoundationStereo: dense, colored point cloud of the scene from the head stereo pair" },
-      { type: "image", src: "projects/certis-vla/pointworld.jpg", caption: "PointWorld on the same frame: predicted future points (red) with displacement lines (orange)" },
-      { type: "video", src: "projects/certis-vla/pointworld-2.mp4", poster: "projects/certis-vla/pointworld-2-poster.jpg", caption: "PointWorld running live on the tabletop scene: predicted future points shown in red." },
-      { type: "video", src: "projects/certis-vla/pointworld.mp4", poster: "projects/certis-vla/pointworld-poster.jpg", caption: "Live PointWorld output. Red points are the scene predicted a set number of steps into the future; orange lines map each future point back to its current position." },
       { type: "heading", text: "Final Presentation" },
       { type: "image", src: "projects/certis-vla/presentation.jpg", caption: "Presenting my final results to the team at Certis" },
       { type: "link", url: "https://youtu.be/2LVIGTd6zqw", label: "Watch the presentation ↗", inline: true },
@@ -330,24 +335,24 @@ window.PROJECTS = [
     summary:
       "Photos and videos of the trials I ran with the G0.5 VLA on the Galaxea R1 Pro. Each section shows the task setup and a recorded run.",
     media: [
-      { type: "heading", text: "Fold Clothes", layout: "pair", note: "Folding a shirt with both arms" },
-      { type: "image", src: "projects/certis-demos/fold-clothes.jpg", caption: "Setup" },
-      { type: "video", src: "projects/certis-demos/fold-clothes.mp4", poster: "projects/certis-demos/fold-clothes-poster.jpg", caption: "Trial run" },
-      { type: "heading", text: "Keyboard", layout: "pair", note: "Reaching for the keyboard" },
-      { type: "image", src: "projects/certis-demos/keyboard.jpg", caption: "Setup" },
-      { type: "video", src: "projects/certis-demos/keyboard.mp4", poster: "projects/certis-demos/keyboard-poster.jpg", caption: "Trial run" },
-      { type: "heading", text: "Pick Up the Pen", layout: "pair", note: "Pick up the black pen (73% success)" },
-      { type: "image", src: "projects/certis-demos/pick-up-pen.jpg", caption: "Setup" },
-      { type: "video", src: "projects/certis-demos/pick-up-pen.mp4", poster: "projects/certis-demos/pick-up-pen-poster.jpg", caption: "Trial run" },
       { type: "heading", text: "Put the Umbrella in the Box", layout: "pair", note: "Pick up the black umbrella and place it in the brown box (85% success)" },
       { type: "image", src: "projects/certis-demos/put-in-box.jpg", caption: "Setup" },
       { type: "video", src: "projects/certis-demos/put-in-box.mp4", poster: "projects/certis-demos/put-in-box-poster.jpg", caption: "Trial run" },
-      { type: "heading", text: "Put the Umbrella on the Box", layout: "pair", note: "Put the black umbrella on the box (80% success)" },
-      { type: "image", src: "projects/certis-demos/put-on-box.jpg", caption: "Setup" },
-      { type: "video", src: "projects/certis-demos/put-on-box.mp4", poster: "projects/certis-demos/put-on-box-poster.jpg", caption: "Trial run" },
       { type: "heading", text: "Pick Up the Umbrella", layout: "pair", note: "Pick up the black umbrella (85% success)" },
       { type: "image", src: "projects/certis-demos/umbrella.jpg", caption: "Setup" },
       { type: "video", src: "projects/certis-demos/umbrella.mp4", poster: "projects/certis-demos/umbrella-poster.jpg", caption: "Trial run" },
+      { type: "heading", text: "Put the Umbrella on the Box", layout: "pair", note: "Put the black umbrella on the box (80% success)" },
+      { type: "image", src: "projects/certis-demos/put-on-box.jpg", caption: "Setup" },
+      { type: "video", src: "projects/certis-demos/put-on-box.mp4", poster: "projects/certis-demos/put-on-box-poster.jpg", caption: "Trial run" },
+      { type: "heading", text: "Pick Up the Pen", layout: "pair", note: "Pick up the black pen (73% success)" },
+      { type: "image", src: "projects/certis-demos/pick-up-pen.jpg", caption: "Setup" },
+      { type: "video", src: "projects/certis-demos/pick-up-pen.mp4", poster: "projects/certis-demos/pick-up-pen-poster.jpg", caption: "Trial run" },
+      { type: "heading", text: "Keyboard", layout: "pair", note: "Reaching for the keyboard" },
+      { type: "image", src: "projects/certis-demos/keyboard.jpg", caption: "Setup" },
+      { type: "video", src: "projects/certis-demos/keyboard.mp4", poster: "projects/certis-demos/keyboard-poster.jpg", caption: "Trial run" },
+      { type: "heading", text: "Fold Clothes", layout: "pair", note: "Folding a shirt with both arms" },
+      { type: "image", src: "projects/certis-demos/fold-clothes.jpg", caption: "Setup" },
+      { type: "video", src: "projects/certis-demos/fold-clothes.mp4", poster: "projects/certis-demos/fold-clothes-poster.jpg", caption: "Trial run" },
     ],
   },
   {
@@ -361,6 +366,7 @@ window.PROJECTS = [
     advisors: "With Ugur Demir and Prof. Aggelos K. Katsaggelos (Northwestern University)",
     tags: ["Generative AI", "Diffusion Models", "Video Generation", "Computer Vision"],
     cover: "projects/tcl-video/cover.jpg",
+    cardSummary: "A training-free pipeline for text-to-video generation at any size and length, published at ICNC 2025.",
     summary:
       "Text-to-video diffusion models are trained on small, square, 16-frame clips and break down when asked for other sizes or lengths. We built a three-stage pipeline that generates videos at any size and length from existing pretrained models, with no retraining, and published it at ICNC 2025.",
     sections: [
@@ -382,6 +388,12 @@ window.PROJECTS = [
           "Temporal extension: frame interpolation generates new frames between existing ones to reach the desired length and smooth the motion.",
           "Each stage uses an existing pretrained model, so the pipeline needs no extra training, runs without large compute clusters, and any stage can be swapped for a better model later.",
         ],
+        layout: "carousel",
+        media: [
+          { type: "image", src: "projects/tcl-video/pipeline.jpg", caption: "Three-stage pipeline: text-to-video generation, video outpainting, and frame interpolation" },
+          { type: "image", src: "projects/tcl-video/outpainting.jpg", caption: "Video outpainting: square base frames extended to a wider size" },
+          { type: "image", src: "projects/tcl-video/interpolation.jpg", caption: "Frame interpolation: new frames (red) generated between existing ones" },
+        ],
       },
       {
         heading: "Results",
@@ -390,23 +402,16 @@ window.PROJECTS = [
           "Our pipeline reaches the same sizes while keeping the base video's subject, context, and texture quality.",
           "Quality holds across a wide range of sizes, with gradual loss of fine detail only when the target is far larger than the 512×512 training size.",
         ],
+        media: [
+          { type: "image", src: "projects/tcl-video/results.jpg", caption: "Top: AnimateDiff at its native size. Middle: AnimateDiff forced to a larger size loses the scene. Bottom: our pipeline keeps it." },
+        ],
       },
-    ],
-    recognition: [
-      "Published in Proc. Int. Conf. Computing, Networking and Communications (ICNC), Honolulu, HI, 2025, pp. 617–621",
-      "Presented in the main program of ICNC 2025 to 100+ researchers",
     ],
     toolkit: {"Models": ["Stable Diffusion", "AnimateDiff", "FILM (frame interpolation)", "Video outpainting models"], "Methods": ["Video frame interpolation", "Text-to-video diffusion", "Latent diffusion", "LoRA", "Temporal consistency"]},
     media: [
       { type: "link", url: "files/rethinking-video-generation-paper.pdf", label: "Paper (PDF)" },
       { type: "link", url: "projects/tcl-video/slides.pdf", label: "Slides (PDF)" },
       { type: "link", url: "https://youtu.be/xOs99rVCIi4?t=510", label: "Presentation video" },
-      { type: "heading", text: "Pipeline Figures", layout: "carousel" },
-      { type: "image", src: "projects/tcl-video/pipeline.jpg", caption: "Three-stage pipeline: text-to-video generation, video outpainting, and frame interpolation" },
-      { type: "image", src: "projects/tcl-video/outpainting.jpg", caption: "Video outpainting: square base frames extended to a wider size" },
-      { type: "image", src: "projects/tcl-video/interpolation.jpg", caption: "Frame interpolation: new frames (red) generated between existing ones" },
-      { type: "heading", text: "Results Comparison" },
-      { type: "image", src: "projects/tcl-video/results.jpg", caption: "Top: AnimateDiff at its native size. Middle: AnimateDiff forced to a larger size loses the scene. Bottom: our pipeline keeps it." },
       { type: "heading", text: "ICNC 2025 Presentation" },
       { type: "image", src: "projects/tcl-video/icnc-presenting.jpg", caption: "Presenting at ICNC 2025 in Honolulu" },
       { type: "youtube", id: "xOs99rVCIi4", start: 510, caption: "Full presentation recording. My part begins at 8:30." },
@@ -424,6 +429,7 @@ window.PROJECTS = [
     dates: "Fall 2026",
     tags: ["Computer Vision", "Multi-Object Tracking", "Object Detection", "Homography", "PyTorch", "OpenCV"],
     cover: "projects/football-tracking/cover.jpg",
+    cardSummary: "Tracking American football players' field positions in yards from broadcast video.",
     summary:
       "Developed a pipeline that recovers American football players' field positions in yards from broadcast video, combining per-frame field homography with player detection and tracking, validated against NFL Next Gen Stats sensor data.",
     sections: [
@@ -466,6 +472,7 @@ window.PROJECTS = [
     dates: "Fall 2026",
     tags: ["Analog Circuit Design", "Active & Passive Filters", "LTspice", "Breadboarding", "Oscilloscope"],
     cover: "projects/led-music-sync/cover.jpg",
+    cardSummary: "An analog circuit that splits music into bass, mid, and treble bands and flashes LEDs for each.",
     summary:
       "Designed, simulated, and built an analog circuit that splits music from a microphone into bass, midrange, and treble bands and flashes a separate group of LEDs for each band.",
     sections: [
@@ -514,6 +521,7 @@ window.PROJECTS = [
     tags: ["Digital Logic Design", "Finite State Machines", "Circuit Simulation", "Sequential Logic", "Breadboarding", "CAD"],
     cover: "projects/dots-and-boxes/cover.jpg",
     cardCover: "projects/dots-and-boxes/card.jpg",
+    cardSummary: "A hardware Mealy machine that plays Dots and Boxes, with score logic and 7-segment displays.",
     summary:
       "Designed, simulated, and built a hardware Mealy machine that plays a 3×4 game of Dots and Boxes: a switch-and-LED game board, flip-flop score storage, an adder chain that totals each player's score, and BCD logic driving 7-segment score displays.",
     highlights: [
@@ -566,6 +574,7 @@ window.PROJECTS = [
     tags: ["Human-Centered Design", "Qualitative Research", "Interviewing", "Data Analysis"],
     cover: "projects/anthrodesign/cover.jpg",
     portfolio: { url: "https://jhu.digication.com/anthrodesign-1/about-me", label: "View the full team ePortfolio on Digication" },
+    cardSummary: "Ethnographic design research on post-surgical patient nutrition at Johns Hopkins Hospital.",
     summary:
       "Conducted ethnographic design research at Johns Hopkins Hospital on post-surgical patient nutrition, focusing on patients with ME/CFS, to inform more equitable hospital meal distribution.",
     highlights: [
@@ -588,6 +597,7 @@ window.PROJECTS = [
     dates: "Sep 2025 – Present",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     cover: "projects/acm-olympics/cover.jpg",
+    cardSummary: "Website for JHU's annual CS field day, with registration and a live scoreboard.",
     summary: "Website for JHU OlympiCS, the CS department's annual field day, with registration, a live scoreboard, rules, and event history. Built with a team of seven.",
     highlights: [
       "Built the homepage, with its content stored in JSON so organizers can update it without changing code.",
