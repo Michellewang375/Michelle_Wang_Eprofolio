@@ -187,3 +187,10 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .cams .media:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; }
 .cams .media:nth-child(3) a { flex: 1; display: flex; }
 .cams .media:nth-child(3) img { height: 100%; object-fit: cover; }
+
+/* Photo and video side by side (trial demos). */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin-bottom: 14px; }
+.pair .media img, .pair .media video { height: 560px; width: 100%; object-fit: cover; }
+.pair .media video { object-fit: contain; max-height: none; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } .pair .media img, .pair .media video { height: auto; } }
+.inline-link { margin: 14px 0 36px; }

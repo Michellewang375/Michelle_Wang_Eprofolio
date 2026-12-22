@@ -117,6 +117,8 @@ function mediaBlock(m) {
       return `<figure class="media pdf"><object data="${esc(m.src)}" type="application/pdf"><p>
         <a href="${esc(m.src)}" target="_blank" rel="noopener">Open the PDF</a></p></object>
         <figcaption>${esc(m.caption || "")} <a href="${esc(m.src)}" target="_blank" rel="noopener">Open full screen ↗</a></figcaption></figure>`;
+    case "link":
+      return `<p class="inline-link"><a class="btn" href="${esc(m.url)}"${linkAttrs(m.url)}>${esc(m.label)}</a></p>`;
     default:
       return "";
   }
@@ -150,15 +152,16 @@ function renderMedia(items) {
   const flush = () => {
     if (photos.length)
       html += mode === "carousel" ? carousel(photos)
+        : mode === "pair" ? `<div class="pair">${photos.map(mediaBlock).join("")}</div>`
         : mode === "cameras" ? `<div class="cams">${photos.map(mediaBlock).join("")}</div>`
         : `<div class="photos${photos.length === 1 ? " single" : ""}">${photos.map(mediaBlock).join("")}</div>`;
     photos = [];
   };
   for (const m of items) {
-    if (m.type === "image" || (m.type === "video" && mode === "carousel")) { photos.push(m); continue; }
+    if (m.type === "image" || (m.type === "video" && (mode === "carousel" || mode === "pair"))) { photos.push(m); continue; }
     flush();
     if (m.type === "heading") {
-      mode = m.layout === "carousel" || m.layout === "cameras" ? m.layout : "grid";
+      mode = ["carousel", "cameras", "pair"].includes(m.layout) ? m.layout : "grid";
       html += `<div class="media-heading"><h2 class="section-title">${esc(m.text)}</h2>${m.note ? `<p class="media-note">${esc(m.note)}</p>` : ""}</div>`;
     } else html += mediaBlock(m);
   }
@@ -212,8 +215,8 @@ function renderProject() {
     return;
   }
   document.title = `${p.title} — ${SITE.name}`;
-  const links = (p.media || []).filter((m) => m.type === "link");
-  const media = (p.media || []).filter((m) => m.type !== "link");
+  const links = (p.media || []).filter((m) => m.type === "link" && !m.inline);
+  const media = (p.media || []).filter((m) => m.type !== "link" || m.inline);
   el.innerHTML = `
     ${(() => {
       const par = p.parent && PROJECTS.find((x) => x.id === p.parent);
@@ -264,7 +267,7 @@ function renderProject() {
         (sec) =>
           `<h2 class="section-title">${esc(sec.heading)}</h2><ul class="highlights">${sec.bullets
             .map((h) => `<li>${esc(h)}</li>`)
-            .join("")}</ul>`
+            .join("")}</ul>${sec.link ? `<p class="inline-link"><a class="btn" href="${esc(sec.link.url)}"${linkAttrs(sec.link.url)}>${esc(sec.link.label)}</a></p>` : ""}`
       )
       .join("")}
     ${
