@@ -276,10 +276,10 @@ window.PROJECTS = [
       {
         heading: "Contributions",
         bullets: [
-          "Co-developed a modular three-stage pipeline: AnimateDiff generates a 512×512, 16-frame base video, a video-aware outpainting model extends it to the target size, and frame interpolation adds in-between frames for longer, smoother motion.",
-          "Extended videos from 512×512 to 1024×512 and 512×1024 and from 16 to 28+ frames while keeping the original subject, context, and texture, where AnimateDiff alone distorts the subject when forced to those sizes.",
-          "Worked on keeping each stage temporally consistent, so outpainted regions stay coherent across frames without flicker and interpolated frames follow the existing motion.",
-          "Compared our results against AnimateDiff's native and forced-size outputs, and documented limits such as fine-detail loss far from the original frame at extreme sizes.",
+          "Owned the temporal-extension stage: built the video frame interpolation step that generates new frames between existing ones, taking clips from 16 to 28+ frames for longer, smoother motion.",
+          "Integrated interpolation as the final stage after AnimateDiff generation and video outpainting, so it runs on the outpainted, full-size video without changing its content.",
+          "Kept the interpolated frames consistent with the motion already in the video, avoiding the choppy, rough transitions of AnimateDiff's fixed 16-frame output.",
+          "Contributed to the team's comparisons against AnimateDiff's native and forced-size outputs, which showed our pipeline keeps the subject and texture at 1024×512 and 512×1024.",
           "Co-authored the paper and presented the work to 100+ researchers in the main program of ICNC 2025 in Honolulu.",
         ],
       },
@@ -305,7 +305,7 @@ window.PROJECTS = [
       "Published in Proc. Int. Conf. Computing, Networking and Communications (ICNC), Honolulu, HI, 2025, pp. 617–621",
       "Presented in the main program of ICNC 2025 to 100+ researchers",
     ],
-    toolkit: {"Models": ["Stable Diffusion", "AnimateDiff", "Video outpainting", "Video frame interpolation"], "Methods": ["Text-to-video diffusion", "Latent diffusion", "LoRA", "Temporal consistency"]},
+    toolkit: {"Models": ["Stable Diffusion", "AnimateDiff", "Video outpainting models", "Frame interpolation models"], "Methods": ["Video frame interpolation", "Text-to-video diffusion", "Latent diffusion", "LoRA", "Temporal consistency"]},
     media: [
       { type: "link", url: "files/rethinking-video-generation-paper.pdf", label: "Paper (PDF)" },
       { type: "link", url: "projects/tcl-video/slides.pdf", label: "Slides (PDF)" },
