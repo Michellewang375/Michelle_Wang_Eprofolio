@@ -34,7 +34,7 @@ window.PROJECTS = [
     category: "research",
     title: "Surgical Robotics Research at the ARCADE Lab",
     org: "JHU LCSR ARCADE Lab",
-    role: "Research Assistant",
+    role: "Researcher",
     location: "Baltimore, MD",
     dates: "Aug 2025 – Present",
     advisors: "Advised by Prof. Mathias Unberath",
@@ -64,7 +64,7 @@ window.PROJECTS = [
     hidden: true,
     title: "Feature Tracking for Endoscopic Sinus Surgery",
     org: "JHU LCSR ARCADE Lab",
-    role: "Research Assistant",
+    role: "Researcher",
     location: "Baltimore, MD",
     dates: "Aug 2025 – Present",
     advisors: "With Jan Mangulabnan, under Prof. Mathias Unberath",
@@ -114,7 +114,7 @@ window.PROJECTS = [
     hidden: true,
     title: "Brain-Computer Interface for Surgical Robotics",
     org: "JHU LCSR ARCADE Lab",
-    role: "Research Assistant",
+    role: "Researcher",
     location: "Baltimore, MD",
     dates: "2026 – Present",
     advisors: "With Lalithkumar Seenivasan, under Prof. Mathias Unberath",
@@ -266,7 +266,7 @@ window.PROJECTS = [
         bullets: [
           "G0.5 takes a language instruction, the robot's joint state, and an embodiment ID; a vision-language model plans a subtask and bounding box, and an action codec turns action tokens into robot motion.",
           "Tested the action verbs and objects in the top 50% of Galaxea's own success ratings, on an 80 cm table with the front of the chassis lined up with the table edge.",
-          "Success rates: pick up the black umbrella 85%, pick up the umbrella and place it in the brown box 85%, put the umbrella on the box 80%, pick up the black pen 73%, press the button 60%, hand over the umbrella 50% (72% mean).",
+          "Success rates: pick up the black umbrella (85%), pick up the umbrella and place it in the brown box (85%), put the umbrella on the box (80%), pick up the black pen (73%), press the button (60%), hand over the umbrella (50%). Overall (72%).",
           "Observations: the policy moves only one arm at a time, retries a grasp when it misses, performs better with more action steps per chunk, and needs higher-friction grippers.",
         ],
       },
@@ -316,7 +316,7 @@ window.PROJECTS = [
       { type: "image", src: "projects/certis-vla/cam-right.jpg", caption: "Right camera" },
       { type: "image", src: "projects/certis-vla/cam-head.jpg", caption: "Head camera, streamed live to the teleop interface" },
       { type: "heading", text: "Final Presentation" },
-      { type: "image", src: "projects/certis-vla/presentation.jpg", caption: "Presenting my final results to the team at Certis" },
+      { type: "image", src: "projects/certis-vla/presentation.jpg", caption: "Presenting my results to the CTO of Robotics and his team" },
       { type: "link", url: "https://youtu.be/2LVIGTd6zqw", label: "Watch the presentation ↗", inline: true },
     ],
   },
@@ -368,7 +368,7 @@ window.PROJECTS = [
     cover: "projects/tcl-video/cover.jpg",
     cardSummary: "A training-free pipeline for text-to-video generation at any size and length, published at ICNC 2025.",
     summary:
-      "Text-to-video diffusion models are trained on small, square, 16-frame clips and break down when asked for other sizes or lengths. We built a three-stage pipeline that generates videos at any size and length from existing pretrained models, with no retraining, and published it at ICNC 2025.",
+      "Text-to-video diffusion models are trained on small, square, 16-frame clips and break down when asked for other sizes or lengths. We built a three-stage pipeline that generates videos at any size and length from existing pretrained models, with no retraining, and published it at the International Conference on Computing, Networking and Communications (ICNC) 2025.",
     sections: [
       {
         heading: "Contributions",

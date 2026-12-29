@@ -7,7 +7,7 @@ window.SITE = {
   tagline: "Computer Science & Electrical Engineering at Johns Hopkins",
   intro:
     "I study Computer Science and Electrical Engineering at Johns Hopkins University, focusing on surgical robotics, robotic manipulation, and AI. " +
-    "I am a research assistant in the LCSR ARCADE Lab, working on vision-based 3D reconstruction for sinus surgery and an EEG- and gaze-based interface for surgical robot control. " +
+    "I am a researcher in the LCSR ARCADE Lab, working on vision-based 3D reconstruction for sinus surgery and an EEG- and gaze-based interface for surgical robot control. " +
     "Previously, I was a robotics intern at Certis, working on vision-language-action models and world models, and a research intern at TCL Research America, where I co-authored an ICNC 2025 paper on video generation.",
   photo: "assets/img/headshot.jpg", // optional — delete the file path ("") to hide
 
